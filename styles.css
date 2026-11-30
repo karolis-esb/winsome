@@ -91,14 +91,14 @@ button {
   color: var(--navy);
 }
 
-.brand-lockup-svg {
-  height: 29px;
+.brand-lockup-img {
+  height: 28px;
   width: auto;
   display: block;
 }
 
-.brand-lockup-svg--lg {
-  height: 34px;
+.brand-lockup-img--lg {
+  height: 32px;
 }
 
 /* ---------- Editorial Typography Helpers ---------- */
@@ -484,9 +484,10 @@ button {
   flex-shrink: 0;
 }
 
-.contact-avatar svg {
+.contact-avatar img {
   width: 26px;
-  height: 18px;
+  height: auto;
+  display: block;
 }
 
 .contact-name {
