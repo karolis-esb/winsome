@@ -255,15 +255,16 @@ code {
 }
 
 .btn--gold {
-  background: linear-gradient(180deg, #E5C67E 0%, #D3AD59 100%);
+  background: var(--gold);
   color: var(--navy);
   font-weight: 700;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 10px 28px rgba(0, 0, 0, 0.28);
+  border-color: rgba(6, 15, 56, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px rgba(6, 15, 56, 0.22);
 }
 
 .btn--gold:hover {
-  background: linear-gradient(180deg, #EED28F 0%, #DDB96A 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 14px 34px rgba(216, 181, 106, 0.3);
+  background: var(--gold-bright);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 12px 30px rgba(216, 181, 106, 0.32);
   transform: translateY(-1px);
 }
 
