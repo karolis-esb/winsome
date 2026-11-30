@@ -225,6 +225,16 @@ document.addEventListener('DOMContentLoaded', () => {
       { rootMargin: '-35% 0px -55% 0px' }
     );
     sections.forEach((sec) => navObserver.observe(sec));
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY < 260) {
+          navLinks.forEach((a) => a.classList.remove('active'));
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Early access form handling
