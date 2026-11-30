@@ -597,8 +597,7 @@ code {
 
 .chat-canvas {
   padding: 1.05rem 1.2rem;
-  height: 368px;
-  overflow-y: auto;
+  min-height: 492px;
   display: flex;
   flex-direction: column;
   gap: 0.68rem;
