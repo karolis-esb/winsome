@@ -206,6 +206,27 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach((el) => el.classList.add('in-view'));
   }
 
+  // Active section highlight in top nav rail
+  const navLinks = document.querySelectorAll('.nav-rail a[href^="#"]');
+  const sections = Array.from(navLinks)
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
+
   // Early access form handling
   const form = document.getElementById('access-form');
   const successBox = document.getElementById('form-success');
