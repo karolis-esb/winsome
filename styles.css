@@ -381,6 +381,13 @@ code {
   align-items: start;
 }
 
+.hero-copy,
+.relay-stage-wrap,
+.relay-stage {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -1700,7 +1707,7 @@ code {
   .editorial-photo-band,
   .workflow-grid,
   .access-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bento-card,
@@ -1711,11 +1718,11 @@ code {
 
   .thesis-grid,
   .roadmap-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1738,7 +1745,7 @@ code {
   }
 
   .hero-specs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
@@ -1754,15 +1761,83 @@ code {
   }
 
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .huddle-overlay {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .hero-badge {
+    max-width: 100%;
+    font-size: 0.78rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.65rem, 11.5vw, 3.6rem);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .relay-stage-header {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .contact-meta {
+    white-space: normal;
+  }
+
+  .scenario-tabs-wrap {
+    padding: 0.55rem 0.75rem 0;
+  }
+
+  .scenario-tab {
+    padding: 0.52rem 0.3rem;
+    font-size: 0.74rem;
+  }
+
+  .chat-canvas {
+    padding: 0.9rem;
+  }
+
+  .msg {
+    max-width: 94%;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .msg-attachment {
+    flex-wrap: wrap;
+  }
+
+  .quick-commands,
+  .relay-telemetry {
+    padding-inline: 0.95rem;
+  }
+
+  .photo-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
   }
 }
