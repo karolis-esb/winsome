@@ -1,11 +1,11 @@
 /* ==========================================================================
-   WINSOME — Interactive Relay Demo & Page Interactions
+   WINSOME — Interactive Relay Console & Modern Page Interactions
    ========================================================================== */
 
 const SCENARIOS = {
   bracket: {
     channel: 'WhatsApp · Coach',
-    meta: 'SATURDAY TOURNAMENT / 3 GAMES',
+    meta: 'SATURDAY TOURNAMENT · 3 GAMES',
     telemetry: ['OCR extracted 3 games', 'Coach confirmed YES', 'Sheet + .ics synced'],
     messages: [
       {
@@ -60,7 +60,7 @@ const SCENARIOS = {
     ]
   },
   faq: {
-    channel: 'SMS → Coach → Auto-FAQ',
+    channel: 'SMS → Coach → FAQ',
     meta: 'SELF-LEARNING CLUB MEMORY',
     telemetry: ['Escalated to Coach', 'Relayed to parent', 'FAQ tab updated'],
     messages: [
@@ -88,6 +88,53 @@ const SCENARIOS = {
   }
 };
 
+const QUICK_COMMANDS = {
+  STATUS: {
+    channel: 'SMS · Coach Command',
+    meta: 'LIVE ROSTER BREAKDOWN',
+    telemetry: ['11 IN · 1 OUT · 0 Pending', 'Synced 4s ago'],
+    messages: [
+      { type: 'inbound', sender: 'Coach Karolis', text: 'STATUS' },
+      {
+        type: 'agent',
+        sender: 'Winsome Relay · 0.6s',
+        text: 'Thursday Practice (5:30 PM · Court 02):',
+        list: [
+          'IN (11): Maya, Leo, Lucas, Noah, Ethan, Sofia, Mia, Alex, Liam, Chloe, Sam',
+          'OUT (1): Owen (family travel)',
+          'NO RESPONSE (0): All families confirmed'
+        ]
+      }
+    ]
+  },
+  REMIND: {
+    channel: 'WhatsApp + SMS · Coach',
+    meta: 'SMART NON-RESPONDER NUDGE',
+    telemetry: ['3 non-responders nudged', '11 confirmed skipped'],
+    messages: [
+      { type: 'inbound', sender: 'Coach Karolis', text: 'REMIND' },
+      {
+        type: 'agent',
+        sender: 'Winsome Relay · 0.9s',
+        text: 'Sent a gentle RSVP reminder for Saturday 9:15 AM vs. West Valley to the 3 families who haven’t replied yet (11 already-confirmed families were skipped).'
+      }
+    ]
+  },
+  SYNC: {
+    channel: 'Cloud Sync · Coach',
+    meta: 'TWO-WAY GOOGLE SHEET SYNC',
+    telemetry: ['5 tabs synced', '.ics feed refreshed', '0 conflicts'],
+    messages: [
+      { type: 'inbound', sender: 'Coach Karolis', text: 'SYNC' },
+      {
+        type: 'agent',
+        sender: 'Winsome Relay · 1.1s',
+        text: 'Synced all 5 Google Sheet tabs (Practices, Tournaments, Roster, Attendance, FAQ). Pulled 1 gym address edit and refreshed all family .ics calendars.'
+      }
+    ]
+  }
+};
+
 let activeScenario = 'bracket';
 let renderTimers = [];
 
@@ -96,10 +143,8 @@ function clearTimers() {
   renderTimers = [];
 }
 
-function renderScenario(key) {
+function renderThread(data, activeTabKey = null) {
   clearTimers();
-  activeScenario = key;
-  const data = SCENARIOS[key];
   if (!data) return;
 
   const chatCanvas = document.getElementById('chat-canvas');
@@ -111,7 +156,7 @@ function renderScenario(key) {
   channelEl.textContent = data.channel;
 
   document.querySelectorAll('.scenario-tab').forEach((btn) => {
-    const isActive = btn.dataset.scenario === key;
+    const isActive = activeTabKey !== null && btn.dataset.scenario === activeTabKey;
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-selected', String(isActive));
   });
@@ -138,7 +183,7 @@ function renderScenario(key) {
 
       bubble.innerHTML = html;
       chatCanvas.appendChild(bubble);
-    }, index * 240);
+    }, index * 220);
     renderTimers.push(timer);
   });
 
@@ -146,8 +191,13 @@ function renderScenario(key) {
     telemetryEl.innerHTML = data.telemetry
       .map((item) => `<span class="telemetry-pill">${escapeHtml(item)}</span>`)
       .join('');
-  }, data.messages.length * 240 + 80);
+  }, data.messages.length * 220 + 70);
   renderTimers.push(telemetryTimer);
+}
+
+function renderScenario(key) {
+  activeScenario = key;
+  renderThread(SCENARIOS[key], key);
 }
 
 function escapeHtml(str) {
@@ -166,9 +216,24 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => renderScenario(btn.dataset.scenario));
   });
 
+  document.querySelectorAll('.cmd-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cmd = QUICK_COMMANDS[btn.dataset.cmd];
+      if (cmd) renderThread(cmd, null);
+    });
+  });
+
   const replayBtn = document.getElementById('replay-demo');
   if (replayBtn) {
     replayBtn.addEventListener('click', () => renderScenario(activeScenario));
+  }
+
+  // Header scroll state
+  const header = document.getElementById('site-header');
+  if (header) {
+    const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 18);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
   }
 
   // Mobile menu toggle
@@ -199,15 +264,15 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('in-view'));
   }
 
-  // Active section highlight in top nav rail
-  const navLinks = document.querySelectorAll('.nav-rail a[href^="#"]');
+  // Active section highlight in top nav
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
   const sections = Array.from(navLinks)
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
@@ -229,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener(
       'scroll',
       () => {
-        if (window.scrollY < 260) {
+        if (window.scrollY < 240) {
           navLinks.forEach((a) => a.classList.remove('active'));
         }
       },

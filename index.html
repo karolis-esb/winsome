@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Winsome — Agentic Infrastructure for Youth Sports</title>
-  <meta name="description" content="Winsome builds autonomous AI agents for youth sports clubs, academies, and leagues. Meet Relay — team management over SMS and WhatsApp with zero app downloads.">
+  <meta name="description" content="Winsome builds autonomous AI agents for youth sports clubs, academies, and leagues. Meet Winsome Relay — team management over SMS and WhatsApp with zero app downloads.">
   <meta property="og:title" content="Winsome — Less admin. More play.">
   <meta property="og:description" content="Agentic infrastructure for youth sports. Meet Winsome Relay — autonomous schedules, RSVPs, and parent communications over SMS & WhatsApp.">
   <meta property="og:type" content="website">
@@ -12,29 +12,32 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-  <!-- Navigation -->
-  <header class="site-header">
+  <!-- Modern Floating Glass Header -->
+  <header class="site-header" id="site-header">
     <div class="container nav-inner">
-      <div class="nav-brand-wrap">
-        <a href="#" class="brand-lockup" aria-label="Winsome home">
-          <img class="brand-lockup-img" src="assets/winsome-logo.png" alt="Winsome" width="958" height="152">
-        </a>
-      </div>
+      <a href="#" class="brand-lockup" aria-label="Winsome home">
+        <img class="brand-lockup-img" src="assets/winsome-logo.png" alt="Winsome" width="958" height="152">
+      </a>
 
-      <nav class="nav-rail" aria-label="Primary">
-        <a href="#thesis">Philosophy</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#relay">Winsome Relay</a>
+        <a href="#thesis">Philosophy</a>
         <a href="#workflow">How it works</a>
         <a href="#platform">Platform</a>
       </nav>
 
       <div class="nav-actions">
         <a href="mailto:hello@winsomeai.com" class="nav-contact">Contact</a>
-        <a href="#early-access" class="btn btn--ivory btn--sm">Request access →</a>
+        <a href="#early-access" class="btn btn--ivory btn--nav">
+          <span>Request access</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
 
       <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -47,10 +50,11 @@
     </div>
 
     <div class="mobile-menu" id="mobile-menu">
-      <a href="#thesis">Philosophy</a>
       <a href="#relay">Winsome Relay</a>
+      <a href="#thesis">Philosophy</a>
       <a href="#workflow">How it works</a>
       <a href="#platform">Platform</a>
+      <a href="mailto:hello@winsomeai.com">Contact</a>
       <a href="#early-access" class="btn btn--gold">Request early access</a>
     </div>
   </header>
@@ -58,90 +62,107 @@
   <main>
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-meta-bar">
-          <span>Agentic infrastructure for youth sports</span>
-          <span class="accent">Edition 01 / Introducing Winsome Relay</span>
-        </div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--right" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--left" aria-hidden="true"></div>
 
+      <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="hero-kicker">
-              <span class="eyebrow-dot"></span>
-              <span>First Product · Winsome Relay</span>
-            </div>
+            <a href="#relay" class="hero-badge">
+              <span class="hero-badge-tag">NEW</span>
+              <span>Introducing Winsome Relay</span>
+              <span class="hero-badge-arrow" aria-hidden="true">→</span>
+            </a>
 
             <h1 class="hero-title">
-              Less admin<span class="gold-period">.</span><br>
-              More play<span class="gold-period">.</span>
+              Less admin<span class="gold-dot">.</span><br>
+              More play<span class="gold-dot">.</span>
             </h1>
 
             <p class="hero-subtitle">
-              Winsome builds autonomous AI agents for youth sports clubs, academies, and leagues.
-              Meet <strong>Winsome Relay</strong> — the team management agent that runs schedules, RSVPs,
-              and parent questions over SMS and WhatsApp. Zero apps to download.
+              Agentic infrastructure for youth sports. Meet <strong>Winsome Relay</strong> — the
+              autonomous team agent that runs schedules, RSVPs, and parent comms over SMS and
+              WhatsApp. Zero apps to download.
             </p>
 
             <div class="hero-cta">
-              <a href="#early-access" class="btn btn--gold">Request early access</a>
+              <a href="#early-access" class="btn btn--gold">
+                <span>Request early access</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
               <a href="#relay" class="btn btn--ghost-ivory">Explore Winsome Relay</a>
             </div>
 
             <div class="hero-specs">
               <div class="hero-spec-item">
                 <div class="hero-spec-label">Channels</div>
-                <div class="hero-spec-value">SMS + WhatsApp native</div>
+                <div class="hero-spec-value">SMS &amp; WhatsApp native</div>
               </div>
               <div class="hero-spec-item">
                 <div class="hero-spec-label">Source of truth</div>
-                <div class="hero-spec-value">Two-way Sheet &amp; .ics sync</div>
+                <div class="hero-spec-value">Two-way Sheet &amp; .ics</div>
               </div>
               <div class="hero-spec-item">
-                <div class="hero-spec-label">Onboarding</div>
-                <div class="hero-spec-value">0 parent app downloads</div>
+                <div class="hero-spec-label">Friction</div>
+                <div class="hero-spec-value">0 parent app installs</div>
               </div>
             </div>
           </div>
 
-          <!-- Interactive Live Agent Stage -->
-          <div class="relay-stage" aria-label="Interactive Winsome Relay conversation preview">
-            <div class="relay-stage-header">
-              <div class="contact-identity">
-                <div class="contact-avatar" aria-hidden="true">
-                  <img src="assets/winsome-symbol.png" alt="" width="186" height="124">
+          <!-- Interactive Live Agent Console -->
+          <div class="relay-stage-wrap">
+            <div class="relay-stage" aria-label="Interactive Winsome Relay live demo">
+              <div class="relay-stage-header">
+                <div class="contact-identity">
+                  <div class="contact-avatar" aria-hidden="true">
+                    <img src="assets/winsome-symbol.png" alt="" width="186" height="124">
+                    <span class="avatar-online"></span>
+                  </div>
+                  <div>
+                    <div class="contact-name">Winsome Relay</div>
+                    <div class="contact-meta" id="stage-meta">SATURDAY TOURNAMENT · 3 GAMES</div>
+                  </div>
                 </div>
-                <div>
-                  <div class="contact-name">Winsome Relay</div>
-                  <div class="contact-meta" id="stage-meta">SATURDAY TOURNAMENT / 3 GAMES</div>
+                <span class="channel-pill" id="stage-channel">WhatsApp · Coach</span>
+              </div>
+
+              <div class="scenario-tabs-wrap">
+                <div class="scenario-tabs" role="tablist" aria-label="Relay scenarios">
+                  <button class="scenario-tab active" role="tab" aria-selected="true" data-scenario="bracket">
+                    Bracket OCR
+                  </button>
+                  <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="rsvp">
+                    Parent RSVP
+                  </button>
+                  <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="faq">
+                    Auto-FAQ
+                  </button>
                 </div>
               </div>
-              <span class="channel-pill" id="stage-channel">WhatsApp · Coach</span>
-            </div>
 
-            <div class="scenario-tabs" role="tablist" aria-label="Relay scenarios">
-              <button class="scenario-tab active" role="tab" aria-selected="true" data-scenario="bracket">
-                Bracket Screenshot
-              </button>
-              <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="rsvp">
-                Parent RSVP &amp; Q&amp;A
-              </button>
-              <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="faq">
-                Auto-Learning FAQ
-              </button>
-            </div>
+              <div class="chat-canvas" id="chat-canvas" aria-live="polite"></div>
 
-            <div class="chat-canvas" id="chat-canvas" aria-live="polite"></div>
+              <div class="quick-commands" aria-label="Try live coach commands">
+                <span class="quick-label">Try command:</span>
+                <button type="button" class="cmd-chip" data-cmd="STATUS">STATUS</button>
+                <button type="button" class="cmd-chip" data-cmd="REMIND">REMIND</button>
+                <button type="button" class="cmd-chip" data-cmd="SYNC">SYNC</button>
+              </div>
 
-            <div class="relay-telemetry">
-              <div class="telemetry-pills" id="stage-telemetry"></div>
-              <button class="replay-btn" id="replay-demo" type="button">↻ Replay</button>
+              <div class="relay-telemetry">
+                <div class="telemetry-pills" id="stage-telemetry"></div>
+                <button class="replay-btn" id="replay-demo" type="button">↻ Replay</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Architectural Ticker Strip -->
+    <!-- Sleek Capability Strip -->
     <div class="ticker-band" aria-hidden="true">
       <div class="container ticker-items">
         <span>Dedicated team number</span>
@@ -149,16 +170,180 @@
         <span>24h &amp; 4h smart nudges</span>
         <span>Coach preview confirm</span>
         <span>Self-learning FAQ</span>
-        <span>Apple &amp; Google .ics feed</span>
+        <span>Live .ics calendar feed</span>
       </div>
     </div>
 
-    <!-- Section 01: Philosophy / Thesis (Ivory Field) -->
+    <!-- Section 01: Flagship Product — Winsome Relay (Navy Field) -->
+    <section id="relay" class="section-navy section-relay">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow eyebrow--gold">01 · Flagship Product</span>
+            <h2 class="section-title">Meet Winsome Relay.</h2>
+          </div>
+          <p class="section-lead">
+            An always-on team operations agent engineered for academies, travel clubs, and
+            multi-team programs—tested in live seasons across SMS, WhatsApp, and two-way cloud sheets.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Multimodal Screenshot Ingestion -->
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <path d="M8 9h8M8 13h5M8 17h3"/>
+                  </svg>
+                </span>
+                <span class="bento-tag">Multimodal Ingestion</span>
+              </div>
+              <h3>Forward a screenshot. Your whole season updates.</h3>
+              <p>
+                Text a photo of a tournament bracket, gym flyer, or PDF schedule—with or without a
+                caption. Relay parses every game, court, tip-off time, and address, previews the
+                diff, and updates your schedule in seconds.
+              </p>
+            </div>
+            <div class="mini-ui" aria-label="Schedule parsing preview">
+              <div class="mini-ui-row">
+                <span>Sat · 09:15 AM · vs West Valley <span class="muted">Court 02</span></span>
+                <span class="status-chip status-chip--gold">Parsed</span>
+              </div>
+              <div class="mini-ui-row">
+                <span>Sat · 01:40 PM · vs Peninsula Elite <span class="muted">Court 04</span></span>
+                <span class="status-chip status-chip--gold">Parsed</span>
+              </div>
+              <div class="mini-ui-row">
+                <span>Sun · 11:00 AM · Championship Bracket</span>
+                <span class="status-chip status-chip--ivory">Confirm YES</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Smart Reminders & Live Headcounts -->
+          <article class="bento-card bento-card--medium reveal">
+            <div>
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                </span>
+                <span class="bento-tag">Attendance Engine</span>
+              </div>
+              <h3>Automated RSVPs &amp; non-responder nudges.</h3>
+              <p>
+                Dispatches 24-hour reminders and gentle 4-hour follow-ups only to families who
+                haven’t replied. Text <code>STATUS</code> anytime for an instant roster breakdown.
+              </p>
+            </div>
+            <div class="mini-ui" aria-label="Attendance headcount preview">
+              <div class="mini-ui-row">
+                <span>Thursday Practice · 5:30 PM</span>
+                <span class="status-chip status-chip--gold">11 IN · 1 OUT</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" style="width: 92%"></div>
+              </div>
+              <div class="mini-ui-row">
+                <span>4h Smart Nudge Queue</span>
+                <span class="status-chip status-chip--ivory">0 Pending</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Self-Learning FAQ -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6-.4.3-.7.8-.7 1.3V18H9v-1.7c0-.5-.3-1-.7-1.3A7 7 0 0 1 12 2z"/>
+                    <path d="M9 22h6"/>
+                  </svg>
+                </span>
+                <span class="bento-tag">Club Memory</span>
+              </div>
+              <h3>Answer once. Relay knows it forever.</h3>
+              <p>
+                Unanswered parent questions escalate privately to the coach. One natural reply
+                answers the parent on their original channel and permanently logs the rule to your FAQ.
+              </p>
+            </div>
+            <div class="mini-ui">
+              <div class="mini-ui-row">
+                <span>“Tell Jenny jerseys are included”</span>
+                <span class="status-chip status-chip--gold">FAQ +1</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Unified SMS & WhatsApp Rail -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </span>
+                <span class="bento-tag">Unified Messaging Rail</span>
+              </div>
+              <h3>SMS &amp; WhatsApp on one dedicated number.</h3>
+              <p>
+                Every family chooses SMS, WhatsApp, or both—backed by compliant 10DLC &amp; Meta
+                utility templates, strict per-parent privacy boundaries, and built-in anti-loop guardrails.
+              </p>
+            </div>
+            <div class="mini-ui">
+              <div class="mini-ui-row">
+                <span>Channel Routing</span>
+                <span class="status-chip status-chip--ivory">SMS · WA · Both</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Two-Way Source of Truth -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4-3-9s1.34-9 3-9"/>
+                  </svg>
+                </span>
+                <span class="bento-tag">Two-Way Cloud Sync</span>
+              </div>
+              <h3>Live sheets, calendars &amp; magic-link portals.</h3>
+              <p>
+                Edit directly in Google Sheets or over text—both stay in lockstep. Families get a
+                live <code>.ics</code> calendar feed, one-tap contact card, and passwordless
+                <code>PORTAL</code> access.
+              </p>
+            </div>
+            <div class="sheet-tabs" aria-label="Synced workspace tabs">
+              <span class="sheet-tab active">Practices</span>
+              <span class="sheet-tab">Tournaments</span>
+              <span class="sheet-tab">Roster</span>
+              <span class="sheet-tab">Attendance</span>
+              <span class="sheet-tab">FAQ</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Philosophy / Thesis (Ivory Field) -->
     <section id="thesis" class="section-ivory">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow eyebrow--navy">01 / The Thesis</span>
+            <span class="eyebrow eyebrow--navy">02 · Philosophy</span>
             <h2 class="section-title">
               Youth sports shouldn’t run on buried group chats and midnight spreadsheets.
             </h2>
@@ -166,14 +351,14 @@
           <p class="section-lead">
             Every season, great coaches lose hours to logistics—chasing RSVPs, re-typing tournament
             PDFs, and answering the same gym-address text twelve times. Legacy team apps tried to fix
-            it by forcing parents into another login. We replaced the interface with an agent.
+            it by forcing another login. We replaced the app with an agent.
           </p>
         </div>
 
         <div class="thesis-grid reveal">
-          <article class="thesis-col">
-            <span class="thesis-num">01 / ZERO APP FATIGUE</span>
-            <h3>Meets families where they already reply.</h3>
+          <article class="thesis-card">
+            <span class="thesis-num">01</span>
+            <h3>Zero app fatigue.</h3>
             <p>
               Parents mute portals and forget passwords. Relay operates on a single dedicated team
               number over native SMS and WhatsApp—each family picks their preferred channel and saves
@@ -181,19 +366,19 @@
             </p>
           </article>
 
-          <article class="thesis-col">
-            <span class="thesis-num">02 / HUMAN IN COMMAND</span>
-            <h3>Autonomous speed, coach-approved precision.</h3>
+          <article class="thesis-card">
+            <span class="thesis-num">02</span>
+            <h3>Human in command.</h3>
             <p>
-              Nothing goes out without your sign-off. Every schedule import, cancellation, or team
+              Nothing goes out without coach sign-off. Every schedule import, cancellation, or team
               alert stages a clean preview first—reply <strong>YES</strong> to publish to the sheet,
               calendar feed, and parents.
             </p>
           </article>
 
-          <article class="thesis-col">
-            <span class="thesis-num">03 / LIVING INFRASTRUCTURE</span>
-            <h3>Syncs with the tools clubs already trust.</h3>
+          <article class="thesis-card">
+            <span class="thesis-num">03</span>
+            <h3>Living infrastructure.</h3>
             <p>
               No painful migration. Relay connects two-way with Google Sheets for schedules, rosters,
               attendance, and FAQs—while publishing live <code>.ics</code> calendar subscriptions and
@@ -202,7 +387,7 @@
           </article>
         </div>
 
-        <!-- Editorial Photography & Impact Strip -->
+        <!-- Editorial Photography & Impact Split -->
         <div class="editorial-photo-band reveal">
           <div class="photo-frame">
             <img
@@ -212,7 +397,7 @@
             >
             <div class="photo-caption">
               <span>Thursday Practice · 5:30 PM</span>
-              <span class="gold">Court 02 / Built on the court</span>
+              <span class="gold">Court 02 · Built on the court</span>
             </div>
           </div>
 
@@ -240,137 +425,12 @@
       </div>
     </section>
 
-    <!-- Section 02: Flagship Product — Winsome Relay (Navy Field) -->
-    <section id="relay" class="section-navy">
+    <!-- Section 03: How It Works (Navy Field) -->
+    <section id="workflow" class="section-navy">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow eyebrow--gold">02 / Flagship Product</span>
-            <h2 class="section-title">Meet Winsome Relay.</h2>
-          </div>
-          <p class="section-lead">
-            An always-on team operations agent engineered for academies, travel clubs, and
-            multi-team programs—tested in live seasons across SMS, WhatsApp, and two-way cloud sheets.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Card 1: Multimodal Screenshot Ingestion -->
-          <article class="bento-card bento-card--wide reveal">
-            <div>
-              <span class="bento-tag">Multimodal Ingestion</span>
-              <h3>Forward a screenshot. Your whole season updates.</h3>
-              <p>
-                Text a photo of a tournament bracket, gym flyer, or PDF schedule—with or without a
-                caption. Relay parses every game, court, tip-off time, and address, previews the
-                diff, and updates your schedule in seconds.
-              </p>
-            </div>
-            <div class="mini-ui" aria-label="Schedule parsing preview">
-              <div class="mini-ui-row">
-                <span>Sat · 09:15 AM · vs West Valley (Court 02)</span>
-                <span class="status-chip status-chip--gold">Parsed</span>
-              </div>
-              <div class="mini-ui-row">
-                <span>Sat · 01:40 PM · vs Peninsula Elite (Court 04)</span>
-                <span class="status-chip status-chip--gold">Parsed</span>
-              </div>
-              <div class="mini-ui-row">
-                <span>Sun · 11:00 AM · Championship Bracket</span>
-                <span class="status-chip status-chip--ivory">Confirm YES</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Smart Reminders & Live Headcounts -->
-          <article class="bento-card bento-card--medium reveal">
-            <div>
-              <span class="bento-tag">Attendance Engine</span>
-              <h3>Automated RSVPs &amp; non-responder nudges.</h3>
-              <p>
-                Dispatches 24-hour reminders and gentle 4-hour follow-ups only to families who
-                haven’t replied. Text <code>STATUS</code> anytime for an instant roster breakdown.
-              </p>
-            </div>
-            <div class="mini-ui" aria-label="Attendance headcount preview">
-              <div class="mini-ui-row">
-                <span>Thursday Practice · 5:30 PM</span>
-                <span class="status-chip status-chip--gold">11 IN · 1 OUT</span>
-              </div>
-              <div class="mini-ui-row">
-                <span>4h Smart Nudge Queue</span>
-                <span class="status-chip status-chip--ivory">0 Pending</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Self-Learning FAQ -->
-          <article class="bento-card reveal">
-            <div>
-              <span class="bento-tag">Club Memory</span>
-              <h3>Answer a question once. Relay knows it forever.</h3>
-              <p>
-                When a parent asks something not yet in your handbook, Relay privately pings the
-                coach. Reply naturally—Relay answers the parent on their original channel and
-                permanently logs the rule to your FAQ.
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-ui-row">
-                <span>“Tell Jenny jerseys are included”</span>
-                <span class="status-chip status-chip--gold">FAQ +1</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Unified SMS & WhatsApp Rail -->
-          <article class="bento-card reveal">
-            <div>
-              <span class="bento-tag">Unified Messaging Rail</span>
-              <h3>SMS &amp; WhatsApp on one dedicated team number.</h3>
-              <p>
-                Every family chooses SMS, WhatsApp, or both—backed by compliant 10DLC &amp; Meta
-                utility templates, strict per-parent privacy boundaries, and built-in anti-loop
-                guardrails.
-              </p>
-            </div>
-            <div class="mini-ui">
-              <div class="mini-ui-row">
-                <span>Channel Routing</span>
-                <span class="status-chip status-chip--ivory">SMS · WA · Both</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5: Two-Way Source of Truth -->
-          <article class="bento-card reveal">
-            <div>
-              <span class="bento-tag">Two-Way Cloud Sync</span>
-              <h3>Live spreadsheets, calendars &amp; magic-link portals.</h3>
-              <p>
-                Edit directly in Google Sheets or over text—both stay in lockstep. Families get a
-                live <code>.ics</code> calendar feed, one-tap contact card, and passwordless
-                <code>PORTAL</code> access.
-              </p>
-            </div>
-            <div class="sheet-tabs" aria-label="Synced workspace tabs">
-              <span class="sheet-tab active">Practices</span>
-              <span class="sheet-tab">Tournaments</span>
-              <span class="sheet-tab">Roster</span>
-              <span class="sheet-tab">Attendance</span>
-              <span class="sheet-tab">FAQ</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: How It Works (Ivory Field) -->
-    <section id="workflow" class="section-ivory">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="eyebrow eyebrow--navy">03 / How It Works</span>
+            <span class="eyebrow eyebrow--gold">03 · How It Works</span>
             <h2 class="section-title">Live for your entire club in an afternoon.</h2>
           </div>
           <p class="section-lead">
@@ -433,73 +493,70 @@
       </div>
     </section>
 
-    <!-- Section 04: The Winsome Platform Roadmap (Navy Field) -->
-    <section id="platform" class="section-navy">
+    <!-- Section 04: The Winsome Platform Roadmap (Ivory Field) -->
+    <section id="platform" class="section-ivory">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow eyebrow--gold">04 / The Platform</span>
+            <span class="eyebrow eyebrow--navy">04 · The Platform</span>
             <h2 class="section-title">The agentic operating layer for youth sports.</h2>
           </div>
           <p class="section-lead">
-            Relay is our first wedge into a much larger mission: replacing every repetitive back-office
-            workflow in youth athletics with trustworthy, domain-native AI agents.
+            Relay is our first wedge into a much larger mission: replacing every repetitive
+            back-office workflow in youth athletics with trustworthy, domain-native AI agents.
           </p>
         </div>
 
-        <div class="roadmap-list reveal">
-          <div class="roadmap-item roadmap-item--live">
-            <span class="roadmap-index">AGENT 01</span>
-            <h3 class="roadmap-name">
-              Winsome Relay
-              <span>Team Operations &amp; Comms</span>
-            </h3>
-            <p class="roadmap-desc">
+        <div class="roadmap-grid reveal">
+          <article class="roadmap-card roadmap-card--live">
+            <div class="roadmap-top">
+              <span class="roadmap-index">AGENT 01</span>
+              <span class="roadmap-badge roadmap-badge--live">Live Now</span>
+            </div>
+            <h3>Winsome Relay</h3>
+            <span class="roadmap-sub">Team Operations &amp; Comms</span>
+            <p>
               Dedicated SMS &amp; WhatsApp agent for schedules, multimodal bracket ingestion,
               automated RSVPs, coach escalations, and self-learning club FAQs.
             </p>
-            <span class="roadmap-badge roadmap-badge--live">Live Now</span>
-          </div>
+          </article>
 
-          <div class="roadmap-item">
-            <span class="roadmap-index">AGENT 02</span>
-            <h3 class="roadmap-name">
-              Winsome Ledger
-              <span>Tuition &amp; Fee Collection</span>
-            </h3>
-            <p class="roadmap-desc">
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-index">AGENT 02</span>
+              <span class="roadmap-badge">In Development</span>
+            </div>
+            <h3>Winsome Ledger</h3>
+            <span class="roadmap-sub">Tuition &amp; Fee Collection</span>
+            <p>
               Frictionless season dues, tournament split-payments, and polite automated follow-ups
               delivered directly in the same parent thread—without awkward coach reminders.
             </p>
-            <span class="roadmap-badge">In Development</span>
-          </div>
+          </article>
 
-          <div class="roadmap-item">
-            <span class="roadmap-index">AGENT 03</span>
-            <h3 class="roadmap-name">
-              Winsome Scout
-              <span>Tryouts &amp; Seasonal Intake</span>
-            </h3>
-            <p class="roadmap-desc">
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-index">AGENT 03</span>
+              <span class="roadmap-badge">Roadmap</span>
+            </div>
+            <h3>Winsome Scout</h3>
+            <span class="roadmap-sub">Tryouts &amp; Seasonal Intake</span>
+            <p>
               Conversational registration, waiver verification, uniform sizing, and roster placement
               communications—turning pre-season chaos into a clean automated pipeline.
             </p>
-            <span class="roadmap-badge">Roadmap</span>
-          </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 05: Early Access (Ivory Field) -->
-    <section id="early-access" class="section-ivory">
-      <div class="container">
-        <div class="access-card reveal">
-          <div>
-            <span class="eyebrow eyebrow--gold">05 / Early Access</span>
+        <!-- Early Access CTA Card -->
+        <div id="early-access" class="access-card reveal">
+          <div class="access-glow" aria-hidden="true"></div>
+          <div class="access-left">
+            <span class="eyebrow eyebrow--gold">05 · Early Access</span>
             <h2 class="access-title">Bring Winsome Relay to your club.</h2>
             <p class="access-copy">
               We’re onboarding select youth basketball academies, travel programs, and multi-sport
-              clubs for the upcoming season. Tell us about your teams and we’ll set up a live
+              clubs for the upcoming season. Tell us about your teams and we’ll spin up a live
               sandbox on your own schedule.
             </p>
             <ul class="access-checklist">
@@ -509,7 +566,7 @@
             </ul>
           </div>
 
-          <div>
+          <div class="access-right">
             <form class="access-form" id="access-form">
               <div class="field">
                 <label for="club-name">Club or organization</label>
@@ -550,7 +607,7 @@
                 Request early access
               </button>
               <p class="form-note">
-                Prefer email? Reach us directly at <a href="mailto:hello@winsomeai.com" style="text-decoration:underline; color:var(--navy);">hello@winsomeai.com</a>.
+                Prefer email? Reach us directly at <a href="mailto:hello@winsomeai.com">hello@winsomeai.com</a>.
               </p>
             </form>
 
@@ -560,7 +617,7 @@
                 We’ve prepared your club brief. Click below to send it directly to our founding team
                 and fast-track your live Relay sandbox.
               </p>
-              <a id="mailto-fallback" href="mailto:hello@winsomeai.com" class="btn btn--gold btn--sm">
+              <a id="mailto-fallback" href="mailto:hello@winsomeai.com" class="btn btn--gold btn--nav">
                 Send brief via email →
               </a>
             </div>
@@ -602,7 +659,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Domain</h4>
+          <h4>Connect</h4>
           <ul>
             <li><a href="https://winsomeai.com">winsomeai.com</a></li>
             <li><a href="mailto:hello@winsomeai.com">hello@winsomeai.com</a></li>
@@ -611,12 +668,12 @@
       </div>
 
       <div class="footer-colophon">
-        <span>Winsome · Visual Identity Edition 01</span>
+        <span>Winsome · Agentic infrastructure for youth sports</span>
         <span>© 2026 Winsome AI · All rights reserved</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
