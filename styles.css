@@ -393,7 +393,7 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: clamp(2.4rem, 5vw, 4.5rem);
-  align-items: center;
+  align-items: start;
 }
 
 .hero-kicker {
@@ -597,7 +597,8 @@ code {
 
 .chat-canvas {
   padding: 1.05rem 1.2rem;
-  min-height: 294px;
+  height: 368px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.68rem;
@@ -1586,6 +1587,11 @@ code {
     border-left: 0;
     padding-top: 0.9rem;
     border-top: 1px solid var(--gold-rule-subtle);
+  }
+
+  .chat-canvas {
+    height: auto;
+    min-height: 310px;
   }
 
   .form-row {
