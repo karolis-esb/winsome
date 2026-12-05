@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winsome AI — Agentic Infrastructure for Youth Sports</title>
-  <meta name="description" content="Winsome AI builds autonomous team management agents for youth sports. Meet Winsome Relay - schedules, RSVPs, and parent questions over SMS and WhatsApp with zero app downloads.">
+  <title>Winsome AI — White-Label Agentic Infrastructure for Youth Sports</title>
+  <meta name="description" content="Winsome AI builds white-label autonomous team management agents for youth sports. Meet Winsome Relay - schedules, RSVPs, and parent questions under your club's own brand over SMS and WhatsApp.">
   <meta property="og:title" content="Winsome AI — Less admin. More play.">
-  <meta property="og:description" content="Agentic infrastructure for youth sports. Meet Winsome Relay - autonomous schedules, RSVPs, and parent communications over SMS & WhatsApp.">
+  <meta property="og:description" content="White-label agentic infrastructure for youth sports. Meet Winsome Relay - autonomous schedules, RSVPs, and parent communications under your club's own name, crest, and number.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://winsomeai.com">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #060F38;
@@ -91,7 +91,7 @@
     }
     .hero-copy p {
       font-size: clamp(1.04rem, 1.35vw, 1.16rem); line-height: 1.62;
-      color: var(--navy-soft); margin: 0 0 1.9rem; max-width: 44ch;
+      color: var(--navy-soft); margin: 0 0 1.9rem; max-width: 46ch;
     }
     .inline-form {
       display: flex; gap: 0.5rem; max-width: 445px;
@@ -112,8 +112,8 @@
     .ok-msg a { text-decoration: underline; }
     .hero-facts {
       margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid var(--navy-rule);
-      display: flex; flex-wrap: wrap; gap: 0.75rem 1.15rem;
-      font-family: var(--font-mono); font-size: 0.71rem; font-weight: 600;
+      display: flex; flex-wrap: wrap; gap: 0.7rem 1.05rem;
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
       letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy-soft);
     }
 
@@ -224,7 +224,141 @@
     .pillar h3 { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ivory-bright); margin: 0.65rem 0 0.55rem; }
     .pillar p { margin: 0; font-size: 0.93rem; line-height: 1.62; color: var(--ivory-soft); }
 
-    /* Band 3: Quiet Vision Strip + Minimal Footer */
+    /* Band 3: White-Label Showcase (Real ESB Branded Interface Preview) */
+    .wl-band {
+      background: var(--ivory); color: var(--navy);
+      padding: clamp(4.2rem, 7vw, 6.2rem) 0;
+      border-bottom: 1px solid var(--navy-rule);
+    }
+    .wl-grid {
+      display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(2rem, 5vw, 4.2rem); align-items: center;
+    }
+    .wl-copy, .wl-preview-wrap { min-width: 0; max-width: 100%; }
+    .wl-copy h2 {
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 3.8vw, 3.05rem);
+      letter-spacing: -0.04em; line-height: 1.05; margin: 0.5rem 0 1.1rem; color: var(--navy);
+    }
+    .wl-copy > p {
+      margin: 0 0 1.65rem; font-size: 1rem; line-height: 1.62; color: var(--navy-soft); max-width: 46ch;
+    }
+    .wl-list {
+      list-style: none; padding: 0; margin: 0 0 1.75rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.2rem;
+    }
+    .wl-list li {
+      font-size: 0.88rem; font-weight: 600; color: var(--navy);
+      display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.38;
+    }
+    .wl-list li::before {
+      content: '✓'; color: var(--gold-deep); font-weight: 800; flex-shrink: 0;
+    }
+    .wl-club-badge {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 0.7rem 1rem; border-radius: 14px;
+      background: var(--ivory-bright); border: 1px solid var(--navy-rule);
+    }
+    .wl-club-badge img { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; }
+    .wl-club-badge strong { display: block; font-size: 0.88rem; color: var(--navy); }
+    .wl-club-badge span { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--navy-muted); }
+
+    /* Authentic ESB Branded Interface Frame (#014421 / #034527 / #FFD400 / #EFF1ED) */
+    .esb-frame {
+      background: #EFF1ED; color: #101813;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(1, 68, 33, 0.22);
+      box-shadow: 0 28px 66px rgba(6, 15, 56, 0.16), 0 4px 14px rgba(6, 15, 56, 0.08);
+    }
+    .esb-hdr {
+      background: #014421; color: #FFFFFF;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .esb-brand { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .esb-brand img { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 212, 0, 0.4); }
+    .esb-brand strong { display: block; font-size: 0.88rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+    .esb-brand span { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.09em; text-transform: uppercase; color: #FFD400; margin-top: 0.12rem; }
+    .esb-switch {
+      display: inline-flex; padding: 0.2rem; border-radius: 10px;
+      background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .esb-tab {
+      background: transparent; border: 0; color: rgba(255, 255, 255, 0.78);
+      font-size: 0.72rem; font-weight: 700; padding: 0.36rem 0.72rem; border-radius: 8px;
+      transition: all .16s; white-space: nowrap;
+    }
+    .esb-tab.active { background: #FFD400; color: #014421; }
+
+    .esb-body { padding: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .esb-card-practice {
+      background: #034527; color: #FFFFFF; border-radius: 15px; padding: 1.05rem 1.15rem;
+      box-shadow: 0 10px 24px rgba(1, 68, 33, 0.18);
+    }
+    .esb-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .esb-kicker {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #FFD400;
+    }
+    .esb-status-badge {
+      font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 999px;
+      background: rgba(255, 212, 0, 0.18); color: #FFD400; border: 1px solid rgba(255, 212, 0, 0.4);
+    }
+    .esb-card-practice h4 { margin: 0 0 0.25rem; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .esb-card-practice p { margin: 0 0 0.85rem; font-size: 0.8rem; color: #C5D8CA; }
+    .esb-rsvp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+    .esb-rsvp-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF; border-radius: 9px; padding: 0.48rem 0.4rem;
+      font-size: 0.76rem; font-weight: 700; transition: all .15s;
+    }
+    .esb-rsvp-btn.selected { background: #FFD400; color: #014421; border-color: #FFD400; }
+
+    .esb-card-tourn {
+      background: #141816; color: #FFFFFF; border-radius: 14px; padding: 0.9rem 1.1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+    }
+    .esb-card-tourn strong { display: block; font-size: 0.88rem; font-weight: 700; }
+    .esb-card-tourn span { display: block; font-size: 0.75rem; color: #A9B5AE; margin-top: 0.12rem; }
+    .esb-pill-yellow {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+      padding: 0.24rem 0.6rem; border-radius: 999px; background: #FFD400; color: #141816;
+      white-space: nowrap;
+    }
+
+    .esb-white-card {
+      background: #FFFFFF; border: 1px solid #E0E5DF; border-radius: 14px; padding: 0.95rem 1.1rem;
+    }
+    .esb-stat-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .esb-stat-row strong { font-size: 0.88rem; color: #101813; }
+    .esb-stat-row span { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: #034527; }
+    .esb-bar {
+      height: 8px; border-radius: 999px; background: #DCE2DA; overflow: hidden;
+      display: flex; gap: 2px; margin-bottom: 0.75rem;
+    }
+    .esb-bar .g { background: #034527; width: 78%; }
+    .esb-bar .l { background: #FFD400; width: 10%; }
+    .esb-bar .o { background: #A03935; width: 12%; }
+    .esb-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .esb-chip {
+      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.62rem; border-radius: 8px;
+      background: #E8EEE6; color: #034527;
+    }
+
+    .esb-powered {
+      padding: 0.62rem 1.15rem; background: #E6EBE4; border-top: 1px solid #D8DFD6;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      font-family: var(--font-mono); font-size: 0.64rem; color: #4A5950;
+    }
+
+    /* Band 4: Quiet Vision Strip + Minimal Footer */
     .vision-strip { padding: 3.4rem 0; background: var(--ivory); border-bottom: 1px solid var(--navy-rule); }
     .vision-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
     .v-item strong { font-family: var(--font-display); font-size: 1.08rem; display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -238,7 +372,7 @@
     .foot a:hover { color: var(--gold-bright); }
 
     @media (max-width: 900px) {
-      .hero-grid, .pillars, .vision-row { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid, .pillars, .wl-grid, .vision-row { grid-template-columns: minmax(0, 1fr); }
       .pillar, .pillar + .pillar { padding: 1.6rem 0; border-left: 0; border-top: 1px solid rgba(251, 241, 224, 0.1); }
       .pillar:first-child { border-top: 0; }
       .nav-link { display: none; }
@@ -247,6 +381,7 @@
       .inline-form .btn-gold { width: 100%; padding: 0.8rem; }
     }
     @media (max-width: 520px) {
+      .wl-list { grid-template-columns: minmax(0, 1fr); }
       .sim-tab { font-size: 0.74rem; padding: 0.5rem 0.25rem; }
       .sim-body { padding: 0.9rem; min-height: 300px; }
       .b { max-width: 94%; font-size: 0.82rem; }
@@ -261,6 +396,7 @@
       </a>
       <div class="nav-right">
         <a href="#relay" class="nav-link">Winsome Relay</a>
+        <a href="#whitelabel" class="nav-link">White-Label</a>
         <a href="#vision" class="nav-link">Roadmap</a>
         <a href="#access" class="btn-gold">Request early access</a>
       </div>
@@ -271,10 +407,10 @@
     <section class="hero" id="access">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Agentic infrastructure for youth sports</span>
+          <span class="eyebrow">White-label agentic infrastructure for youth sports</span>
           <h1>Less admin.<br>More play.</h1>
           <p>
-            Meet <strong>Winsome Relay</strong> - the autonomous team manager that runs schedules, tracks RSVPs, and answers parent questions over SMS and WhatsApp. Zero apps for families.
+            Meet <strong>Winsome Relay</strong> - the white-label team manager that runs schedules, tracks RSVPs, and answers parent questions under your club's own name, logo, and phone number. Zero apps for families.
           </p>
           <form class="inline-form" id="access-form">
             <input type="email" id="work-email" placeholder="coach@yourclub.com" required aria-label="Work email">
@@ -284,11 +420,11 @@
             You're on the list — <a id="mailto-link" href="mailto:hello@winsomeai.com">send us a quick email</a> to fast-track your club sandbox.
           </div>
           <div class="hero-facts">
+            <span>White-label per club</span>
+            <span>·</span>
             <span>SMS + WhatsApp</span>
             <span>·</span>
             <span>Natural language interactions</span>
-            <span>·</span>
-            <span>0 parent apps</span>
           </div>
         </div>
 
@@ -356,11 +492,61 @@
       </div>
     </section>
 
+    <section class="wl-band" id="whitelabel">
+      <div class="container wl-grid">
+        <div class="wl-copy">
+          <span class="eyebrow">100% White-Label · Live Deployment</span>
+          <h2>Your crest. Your colors. Your number.</h2>
+          <p>
+            Families never see Winsome. Every club runs its own local SMS &amp; WhatsApp sender, custom crest, branded Parent Portal, and Coach Command—powered quietly by Winsome under the hood.
+          </p>
+          <ul class="wl-list">
+            <li>Club-branded WhatsApp &amp; SMS profile</li>
+            <li>Custom Parent Portal &amp; 1-tap magic links</li>
+            <li>Branded Coach Command dashboard</li>
+            <li>Club contact card (.vcf) &amp; .ics calendar</li>
+          </ul>
+          <div class="wl-club-badge">
+            <img src="assets/esb-crest.png" alt="European School of Basketball crest" width="512" height="512">
+            <div>
+              <strong>European School of Basketball</strong>
+              <span>Live white-label deployment · Powered by Winsome</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wl-preview-wrap">
+          <div class="esb-frame" aria-label="Live white-label example: European School of Basketball interface">
+            <div class="esb-hdr">
+              <div class="esb-brand">
+                <img src="assets/esb-crest.png" alt="ESB" width="512" height="512">
+                <div>
+                  <strong>European School of Basketball</strong>
+                  <span id="esb-sub">Parent Portal · ESB Hoops</span>
+                </div>
+              </div>
+              <div class="esb-switch" role="tablist" aria-label="ESB interface views">
+                <button class="esb-tab active" role="tab" aria-selected="true" data-esb="parent">Parent Portal</button>
+                <button class="esb-tab" role="tab" aria-selected="false" data-esb="coach">Coach Command</button>
+              </div>
+            </div>
+
+            <div class="esb-body" id="esb-body"></div>
+
+            <div class="esb-powered">
+              <span>esbhoops.com · +1 (650) •••-4405</span>
+              <span>White-labeled with Winsome AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="vision-strip" id="vision">
       <div class="container vision-row">
         <div class="v-item">
           <strong>Winsome Relay <span class="dot">Live</span></strong>
-          <p>Autonomous schedules, RSVPs, and parent communications over SMS &amp; WhatsApp.</p>
+          <p>White-label schedules, RSVPs, and parent communications over SMS &amp; WhatsApp.</p>
         </div>
         <div class="v-item">
           <strong>Winsome Ledger <span class="dot soon">Next</span></strong>
@@ -431,11 +617,97 @@
     document.querySelectorAll('.sim-tab').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
     show('bracket');
 
+    // Interactive ESB White-Label Interface Preview
+    let rsvpState = 'Going';
+    function renderEsb(view) {
+      document.querySelectorAll('.esb-tab').forEach(b => {
+        const active = b.dataset.esb === view;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      document.getElementById('esb-sub').textContent = view === 'parent'
+        ? 'Parent Portal · ESB Hoops'
+        : 'Coach Command · ESB Coach';
+
+      const body = document.getElementById('esb-body');
+      if (view === 'parent') {
+        body.innerHTML = `
+          <div class="esb-card-practice">
+            <div class="esb-card-top">
+              <span class="esb-kicker">Next Practice · Thu 5:30 PM</span>
+              <span class="esb-status-badge" id="esb-rsvp-tag">Maya · ${rsvpState}</span>
+            </div>
+            <h4>Winter Skills Practice — Court 02</h4>
+            <p>Menlo Gym · Reversible ESB green/white jersey</p>
+            <div class="esb-rsvp-row">
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Going' ? 'selected' : ''}" data-rsvp="Going">Going</button>
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Late' ? 'selected' : ''}" data-rsvp="Late">Late</button>
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Out' ? 'selected' : ''}" data-rsvp="Out">Out</button>
+            </div>
+          </div>
+          <div class="esb-card-tourn">
+            <div>
+              <strong>Saturday Tournament · vs. West Valley</strong>
+              <span>Sat 9:15 AM · Court 02 · Auto-synced to Apple &amp; Google Calendar</span>
+            </div>
+            <span class="esb-pill-yellow">Next Game</span>
+          </div>
+          <div class="esb-white-card">
+            <div class="esb-chips">
+              <span class="esb-chip">Subscribe ESB Calendar (.ics)</span>
+              <span class="esb-chip">Save ESB Contact Card (.vcf)</span>
+              <span class="esb-chip">WhatsApp · SMS Ready</span>
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('.esb-rsvp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            rsvpState = btn.dataset.rsvp;
+            renderEsb('parent');
+          });
+        });
+      } else {
+        body.innerHTML = `
+          <div class="esb-white-card">
+            <div class="esb-stat-row">
+              <strong>Thursday Practice · Live Attendance</strong>
+              <span>11 Going · 1 Late · 1 Out</span>
+            </div>
+            <div class="esb-bar" aria-hidden="true">
+              <span class="g"></span><span class="l"></span><span class="o"></span>
+            </div>
+            <div class="esb-chips">
+              <span class="esb-chip">0 Pending RSVPs</span>
+              <span class="esb-chip">24h + 4h Nudges Active</span>
+              <span class="esb-chip">Auto-FAQ: 14 Rules</span>
+            </div>
+          </div>
+          <div class="esb-card-tourn">
+            <div>
+              <strong>Bay Area Winter Classic · 3 Games Synced</strong>
+              <span>Parsed from Coach screenshot · Confirmed YES · 18 families notified</span>
+            </div>
+            <span class="esb-pill-yellow">Live</span>
+          </div>
+          <div class="esb-card-practice">
+            <div class="esb-card-top">
+              <span class="esb-kicker">White-Label Messaging Rail</span>
+              <span class="esb-status-badge">Online</span>
+            </div>
+            <h4>ESB Official WhatsApp &amp; Local 10DLC SMS</h4>
+            <p style="margin-bottom:0;">Coaches text updates naturally; parents see ESB's logo, colors, and dedicated Palo Alto number.</p>
+          </div>
+        `;
+      }
+    }
+    document.querySelectorAll('.esb-tab').forEach(b => b.addEventListener('click', () => renderEsb(b.dataset.esb)));
+    renderEsb('parent');
+
     document.getElementById('access-form').addEventListener('submit', e => {
       e.preventDefault();
       const email = document.getElementById('work-email').value.trim();
       const subj = encodeURIComponent('Winsome Relay Early Access');
-      const body = encodeURIComponent(`Hi Winsome team,\n\nI'd love early access to Winsome Relay.\nContact email: ${email}\n`);
+      const body = encodeURIComponent(`Hi Winsome team,\n\nI'd love early access to a white-label Winsome Relay setup for our club.\nContact email: ${email}\n`);
       document.getElementById('mailto-link').href = `mailto:hello@winsomeai.com?subject=${subj}&body=${body}`;
       document.getElementById('ok-msg').style.display = 'block';
     });
