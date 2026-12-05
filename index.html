@@ -286,7 +286,7 @@
           <div class="hero-facts">
             <span>SMS + WhatsApp</span>
             <span>·</span>
-            <span>Two-way Google Sheets</span>
+            <span>Natural language interactions</span>
             <span>·</span>
             <span>0 parent apps</span>
           </div>
@@ -340,7 +340,7 @@
           <div class="pillar">
             <span class="p-num">01 / INGEST</span>
             <h3>Forward a screenshot, confirm YES</h3>
-            <p>Text a tournament bracket, gym flyer, or schedule edit. Relay parses every game and court, shows a preview, and syncs your Sheet and live .ics calendar.</p>
+            <p>Text a tournament bracket, gym flyer, or schedule edit. Relay parses every game and court, shows a preview, and updates your schedule and live .ics calendar.</p>
           </div>
           <div class="pillar">
             <span class="p-num">02 / ATTENDANCE</span>
@@ -386,12 +386,12 @@
       bracket: {
         meta: 'SATURDAY TOURNAMENT · 3 GAMES',
         chan: 'WhatsApp · Coach',
-        pills: ['3 games parsed', 'Coach confirmed YES', 'Sheet + .ics synced'],
+        pills: ['3 games parsed', 'Coach confirmed YES', 'Schedule + .ics synced'],
         msgs: [
           { c: 'in', who: 'Coach Karolis', t: '[IMG_4821.png] Add these weekend games to 14U.' },
           { c: 'out', who: 'Winsome Relay · 1.8s', t: 'Parsed 3 games (Sat 9:15 AM, Sat 1:40 PM, Sun 11:00 AM). Reply YES to save & notify parents.' },
           { c: 'in', who: 'Coach Karolis', t: 'YES — notify parents' },
-          { c: 'out', who: 'Winsome Relay', t: 'Saved to Google Sheet & live .ics feed. Sent update to 18 families.' }
+          { c: 'out', who: 'Winsome Relay', t: 'Saved to team schedule & live .ics feed. Sent update to 18 families.' }
         ]
       },
       rsvp: {
