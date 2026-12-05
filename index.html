@@ -305,7 +305,13 @@
     .esb-status-badge {
       font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700;
       padding: 0.2rem 0.55rem; border-radius: 999px;
-      background: rgba(255, 212, 0, 0.18); color: #FFD400; border: 1px solid rgba(255, 212, 0, 0.4);
+      background: rgba(34, 197, 94, 0.2); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+    .esb-status-badge.status-late {
+      background: rgba(255, 212, 0, 0.2); color: #FFD400; border-color: rgba(255, 212, 0, 0.45);
+    }
+    .esb-status-badge.status-out {
+      background: rgba(239, 68, 68, 0.22); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.48);
     }
     .esb-card-practice h4 { margin: 0 0 0.25rem; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
     .esb-card-practice p { margin: 0 0 0.85rem; font-size: 0.8rem; color: #C5D8CA; }
@@ -315,7 +321,9 @@
       color: #FFFFFF; border-radius: 9px; padding: 0.48rem 0.4rem;
       font-size: 0.76rem; font-weight: 700; transition: all .15s;
     }
-    .esb-rsvp-btn.selected { background: #FFD400; color: #014421; border-color: #FFD400; }
+    .esb-rsvp-btn.selected-going { background: #1B9E5A; color: #FFFFFF; border-color: #22C55E; }
+    .esb-rsvp-btn.selected-late { background: #FFD400; color: #014421; border-color: #FFD400; }
+    .esb-rsvp-btn.selected-out { background: #C83E3A; color: #FFFFFF; border-color: #EF4444; }
 
     .esb-card-tourn {
       background: #141816; color: #FFFFFF; border-radius: 14px; padding: 0.9rem 1.1rem;
@@ -603,18 +611,19 @@
 
       const body = document.getElementById('esb-body');
       if (view === 'parent') {
+        const badgeCls = rsvpState === 'Late' ? 'status-late' : rsvpState === 'Out' ? 'status-out' : '';
         body.innerHTML = `
           <div class="esb-card-practice">
             <div class="esb-card-top">
               <span class="esb-kicker">Next Practice · Thu 5:30 PM</span>
-              <span class="esb-status-badge" id="esb-rsvp-tag">Maya · ${rsvpState}</span>
+              <span class="esb-status-badge ${badgeCls}" id="esb-rsvp-tag">Maya · ${rsvpState}</span>
             </div>
             <h4>Winter Skills Practice - Court 02</h4>
             <p>Menlo Gym · Reversible ESB green/white jersey</p>
             <div class="esb-rsvp-row">
-              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Going' ? 'selected' : ''}" data-rsvp="Going">Going</button>
-              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Late' ? 'selected' : ''}" data-rsvp="Late">Late</button>
-              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Out' ? 'selected' : ''}" data-rsvp="Out">Out</button>
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Going' ? 'selected-going' : ''}" data-rsvp="Going">Going</button>
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Late' ? 'selected-late' : ''}" data-rsvp="Late">Late</button>
+              <button type="button" class="esb-rsvp-btn ${rsvpState === 'Out' ? 'selected-out' : ''}" data-rsvp="Out">Out</button>
             </div>
           </div>
           <div class="esb-card-tourn">
