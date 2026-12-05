@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winsome AI — Prototype C (Warm Ivory Split)</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #060F38;
+      --navy-deep: #040923;
+      --ivory: #FBF1E0;
+      --ivory-bright: #FFFBF2;
+      --ivory-soft: rgba(251, 241, 224, 0.76);
+      --ivory-muted: rgba(251, 241, 224, 0.5);
+      --gold: #D8B56A;
+      --gold-bright: #E8CC8C;
+      --gold-deep: #946F25;
+      --navy-soft: rgba(6, 15, 56, 0.72);
+      --navy-rule: rgba(6, 15, 56, 0.14);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; background: var(--ivory); color: var(--navy); }
+    body { margin: 0; font-family: var(--font-sans); background: var(--ivory); color: var(--navy); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+
+    /* Warm Ivory Header (Stands out immediately from generic dark AI sites!) */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 241, 224, 0.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--navy-rule);
+    }
+    .nav { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav img { height: 28px; width: auto; }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 0.9rem; font-weight: 600; color: var(--navy-soft); }
+    .nav-link:hover { color: var(--navy); }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: 0.88rem;
+      padding: 0.64rem 1.2rem; border-radius: 10px; border: 1px solid rgba(6, 15, 56, 0.12);
+      transition: background .18s, transform .18s; white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+    /* Split Editorial Hero on Ivory */
+    .hero { padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 6vw, 5.5rem); }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem); align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep);
+      margin-bottom: 1.15rem; display: inline-block;
+    }
+    h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(3rem, 5.8vw, 4.9rem);
+      line-height: 0.98; letter-spacing: -0.045em;
+      margin: 0 0 1.25rem; color: var(--navy);
+    }
+    .hero-copy p {
+      font-size: clamp(1.04rem, 1.35vw, 1.16rem); line-height: 1.62;
+      color: var(--navy-soft); margin: 0 0 1.9rem; max-width: 44ch;
+    }
+    .inline-form {
+      display: flex; gap: 0.5rem; max-width: 440px;
+      padding: 0.36rem; border-radius: 14px;
+      background: var(--ivory-bright); border: 1px solid rgba(6, 15, 56, 0.18);
+      box-shadow: 0 10px 28px rgba(6, 15, 56, 0.07);
+    }
+    .inline-form input {
+      flex: 1; min-width: 0; border: 0; background: transparent;
+      padding: 0.65rem 0.85rem; font-size: 0.94rem; color: var(--navy);
+    }
+    .inline-form input:focus { outline: none; }
+    .ok-c { display: none; margin-top: 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .hero-facts {
+      margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid var(--navy-rule);
+      display: flex; flex-wrap: wrap; gap: 1.25rem;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy-soft);
+    }
+
+    .photo-card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--navy-rule);
+      box-shadow: 0 28px 64px rgba(6, 15, 56, 0.16);
+    }
+    .photo-card img { width: 100%; aspect-ratio: 4 / 3.5; object-fit: cover; }
+    .photo-pill {
+      position: absolute; left: 1.15rem; right: 1.15rem; bottom: 1.15rem;
+      background: rgba(6, 15, 56, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--ivory); border: 1px solid rgba(216, 181, 106, 0.36);
+      border-radius: 14px; padding: 0.9rem 1.05rem;
+      display: flex; align-items: center; gap: 0.85rem;
+    }
+    .photo-pill .av {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--navy);
+      border: 1px solid rgba(216, 181, 106, 0.45);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .photo-pill .av img { width: 21px; height: auto; aspect-ratio: auto; }
+    .photo-pill strong { display: block; font-size: 0.86rem; color: var(--ivory-bright); }
+    .photo-pill span { font-size: 0.78rem; color: var(--ivory-soft); }
+
+    /* One Deep Navy Interactive Relay Band */
+    .navy-band {
+      background: var(--navy); color: var(--ivory);
+      padding: clamp(4.2rem, 7vw, 6rem) 0;
+    }
+    .navy-grid {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4rem); align-items: center;
+    }
+    .navy-copy h2 {
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 4vw, 3.1rem);
+      letter-spacing: -0.04em; line-height: 1.05; margin: 0.65rem 0 1.4rem; color: var(--ivory-bright);
+    }
+    .points { display: flex; flex-direction: column; gap: 1rem; }
+    .point {
+      padding-left: 1rem; border-left: 2px solid var(--gold);
+    }
+    .point strong { display: block; font-size: 1rem; color: var(--ivory-bright); margin-bottom: 0.2rem; }
+    .point span { font-size: 0.92rem; color: var(--ivory-soft); line-height: 1.55; }
+
+    .mini-sim {
+      background: rgba(12, 24, 78, 0.72); border: 1px solid rgba(216, 181, 106, 0.3);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 28px 64px rgba(2, 5, 20, 0.55);
+    }
+    .sim-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem;
+      padding: 0.55rem; background: rgba(4, 9, 34, 0.6);
+      border-bottom: 1px solid rgba(251, 241, 224, 0.08);
+    }
+    .sim-tab {
+      background: transparent; border: 0; border-radius: 9px; padding: 0.55rem 0.4rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--ivory-muted);
+    }
+    .sim-tab.active { background: rgba(216, 181, 106, 0.2); color: var(--ivory-bright); }
+    .sim-body { padding: 1.15rem; min-height: 295px; display: flex; flex-direction: column; gap: 0.65rem; }
+    .b { max-width: 90%; padding: 0.72rem 0.92rem; border-radius: 14px; font-size: 0.85rem; line-height: 1.46; }
+    .b.in { align-self: flex-end; background: var(--ivory); color: var(--navy); border-bottom-right-radius: 4px; }
+    .b.out { align-self: flex-start; background: rgba(251, 241, 224, 0.08); border: 1px solid rgba(251, 241, 224, 0.14); color: var(--ivory-bright); border-bottom-left-radius: 4px; }
+
+    /* Quiet Vision Strip + Footer */
+    .vision-strip { padding: 3.2rem 0; background: var(--ivory); border-bottom: 1px solid var(--navy-rule); }
+    .vision-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+    }
+    .v-item strong { font-family: var(--font-display); font-size: 1.1rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .v-item .dot { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--navy); color: var(--gold-bright); }
+    .v-item .dot.soon { background: transparent; border: 1px solid var(--navy-rule); color: var(--navy-soft); }
+    .v-item p { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--navy-soft); line-height: 1.5; }
+
+    footer { background: var(--navy-deep); color: var(--ivory-muted); padding: 2.2rem 0; }
+    .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.84rem; }
+    .foot img { height: 24px; width: auto; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .navy-grid, .vision-row { grid-template-columns: minmax(0, 1fr); }
+      .nav-link { display: none; }
+      .inline-form { flex-direction: column; padding: 0.5rem; }
+      .inline-form .btn-gold { width: 100%; padding: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#"><img src="../assets/winsome-logo-navy.png" alt="Winsome AI" width="881" height="129"></a>
+      <div class="nav-right">
+        <a href="#relay" class="nav-link">Winsome Relay</a>
+        <a href="#vision" class="nav-link">Roadmap</a>
+        <a href="#access" class="btn-gold">Request early access</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="access">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Agentic infrastructure for youth sports</span>
+          <h1>Less admin.<br>More play.</h1>
+          <p>
+            Meet <strong>Winsome Relay</strong>—the autonomous team manager that runs schedules, RSVPs, and parent questions over SMS and WhatsApp. Zero apps for families.
+          </p>
+          <form class="inline-form" id="form-c">
+            <input type="email" placeholder="coach@yourclub.com" required aria-label="Work email">
+            <button type="submit" class="btn-gold">Request early access</button>
+          </form>
+          <div class="ok-c" id="ok-c">You're on the list — we'll reach out shortly (or email hello@winsomeai.com).</div>
+          <div class="hero-facts">
+            <span>SMS + WhatsApp</span>
+            <span>·</span>
+            <span>Two-way Google Sheets</span>
+            <span>·</span>
+            <span>0 parent apps</span>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="../assets/huddle-editorial.jpg" alt="Coach speaking with youth basketball players">
+          <div class="photo-pill">
+            <div class="av"><img src="../assets/winsome-symbol.png?v=3" alt=""></div>
+            <div>
+              <strong>Winsome Relay · Thursday Practice</strong>
+              <span>11/12 families confirmed IN via SMS · Calendar synced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="navy-band" id="relay">
+      <div class="container navy-grid">
+        <div class="navy-copy">
+          <span class="eyebrow" style="color:var(--gold); margin-bottom:0;">Winsome Relay</span>
+          <h2>One dedicated number for your whole season.</h2>
+          <div class="points">
+            <div class="point">
+              <strong>Forward a screenshot, confirm YES</strong>
+              <span>Drop a tournament bracket or gym change. Relay previews every game before updating your Sheet and texting parents.</span>
+            </div>
+            <div class="point">
+              <strong>Automatic RSVPs without nagging</strong>
+              <span>24-hour reminders and gentle 4-hour follow-ups only to non-responders. Text STATUS anytime for live headcounts.</span>
+            </div>
+            <div class="point">
+              <strong>Club memory that learns from you</strong>
+              <span>New parent questions ping the coach privately—one natural reply answers the parent and permanently teaches your FAQ.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-sim">
+          <div class="sim-tabs">
+            <button class="sim-tab active" data-k="bracket">Bracket OCR</button>
+            <button class="sim-tab" data-k="rsvp">Parent RSVP</button>
+            <button class="sim-tab" data-k="faq">Auto-FAQ</button>
+          </div>
+          <div class="sim-body" id="sim-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision-strip" id="vision">
+      <div class="container vision-row">
+        <div class="v-item">
+          <strong>Winsome Relay <span class="dot">Live</span></strong>
+          <p>Autonomous schedules, RSVPs, and parent communications over SMS &amp; WhatsApp.</p>
+        </div>
+        <div class="v-item">
+          <strong>Winsome Ledger <span class="dot soon">Next</span></strong>
+          <p>Frictionless tuition billing and tournament fee collection in the same parent thread.</p>
+        </div>
+        <div class="v-item">
+          <strong>Winsome Scout <span class="dot soon">Roadmap</span></strong>
+          <p>Conversational tryouts, waiver checks, and seasonal roster placement.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <img src="../assets/winsome-logo.png?v=3" alt="Winsome AI" width="881" height="129">
+      <span>hello@winsomeai.com · © 2026 Winsome AI</span>
+    </div>
+  </footer>
+
+  <script>
+    const SIM = {
+      bracket: [
+        { c: 'in', t: '[Bracket.png] Add these weekend games to 14U.' },
+        { c: 'out', t: 'Parsed 3 games (Sat 9:15 AM, Sat 1:40 PM, Sun 11:00 AM). Reply YES to save & notify.' },
+        { c: 'in', t: 'YES' },
+        { c: 'out', t: 'Saved to Google Sheet & .ics feed. Sent update to 18 families.' }
+      ],
+      rsvp: [
+        { c: 'out', t: 'Reminder: Thursday Practice at 5:30 PM (Court 02). Reply IN, OUT, or LATE for Maya.' },
+        { c: 'in', t: 'Maya is IN! Reversible navy jersey?' },
+        { c: 'out', t: 'Marked Maya IN (11/12 confirmed). Yes—bring the reversible navy/ivory jersey.' }
+      ],
+      faq: [
+        { c: 'in', t: 'Are tournament parking passes included?' },
+        { c: 'out', t: 'Coach ping: Jenny asked about parking passes. Reply to answer & save to FAQ.' },
+        { c: 'in', t: 'Tell Jenny parking is free in Lot B.' },
+        { c: 'out', t: 'Relayed to Jenny over SMS and saved to Club FAQ.' }
+      ]
+    };
+    function show(k) {
+      document.querySelectorAll('.sim-tab').forEach(b => b.classList.toggle('active', b.dataset.k === k));
+      document.getElementById('sim-body').innerHTML = SIM[k].map(m => `<div class="b ${m.c}">${m.t}</div>`).join('');
+    }
+    document.querySelectorAll('.sim-tab').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+    show('bracket');
+    document.getElementById('form-c').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok-c').style.display = 'block'; });
+  </script>
+</body>
+</html>

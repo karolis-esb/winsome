@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winsome AI — Prototype B (Product-First Interactive)</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #060F38;
+      --navy-deep: #040923;
+      --ivory: #FBF1E0;
+      --ivory-bright: #FFFBF2;
+      --ivory-soft: rgba(251, 241, 224, 0.76);
+      --ivory-muted: rgba(251, 241, 224, 0.5);
+      --gold: #D8B56A;
+      --gold-bright: #E8CC8C;
+      --navy-soft: rgba(6, 15, 56, 0.72);
+      --navy-rule: rgba(6, 15, 56, 0.14);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; background: var(--navy); color: var(--ivory); }
+    body { margin: 0; font-family: var(--font-sans); background: var(--navy); color: var(--ivory); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 15, 56, 0.85); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(251, 241, 224, 0.08);
+    }
+    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav img { height: 27px; width: auto; }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 0.9rem; font-weight: 600; color: var(--ivory-soft); }
+    .nav-link:hover { color: var(--ivory-bright); }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: 0.88rem;
+      padding: 0.64rem 1.2rem; border-radius: 10px; border: 0;
+      transition: background .18s, transform .18s; white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+    /* Tight Hero + Interactive Workbench IS the Entire Pitch */
+    .hero {
+      padding: clamp(3.2rem, 6vw, 4.8rem) 0 clamp(4rem, 7vw, 5.5rem);
+      background:
+        radial-gradient(720px 400px at 50% 10%, rgba(216, 181, 106, 0.12), transparent 70%),
+        linear-gradient(180deg, #060F38 0%, #040A26 100%);
+    }
+    .hero-top { text-align: center; max-width: 720px; margin: 0 auto 2.8rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.3rem 0.85rem 0.3rem 0.36rem; border-radius: 999px;
+      background: rgba(251, 241, 224, 0.06); border: 1px solid rgba(216, 181, 106, 0.32);
+      font-size: 0.8rem; font-weight: 600; color: var(--ivory); margin-bottom: 1.35rem;
+    }
+    .badge span {
+      background: var(--gold); color: var(--navy); font-family: var(--font-mono);
+      font-size: 0.64rem; font-weight: 700; padding: 0.16rem 0.48rem; border-radius: 999px;
+    }
+    h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      line-height: 1; letter-spacing: -0.045em;
+      margin: 0 0 1.15rem; color: var(--ivory-bright);
+    }
+    h1 .dot { color: var(--gold); }
+    .hero-top p {
+      font-size: clamp(1.02rem, 1.4vw, 1.16rem); line-height: 1.6;
+      color: var(--ivory-soft); margin: 0 auto 1.8rem; max-width: 50ch;
+    }
+
+    /* Interactive Split Workbench (Replaces 4 static marketing sections!) */
+    .workbench {
+      display: grid; grid-template-columns: 300px minmax(0, 1fr);
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(251, 241, 224, 0.14);
+      background: rgba(8, 17, 58, 0.88);
+      box-shadow: 0 36px 90px rgba(2, 5, 20, 0.65), 0 0 0 1px rgba(216, 181, 106, 0.16);
+    }
+    .wb-sidebar {
+      border-right: 1px solid rgba(251, 241, 224, 0.1);
+      background: rgba(4, 9, 34, 0.65);
+      padding: 1.1rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .wb-label {
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--ivory-muted);
+      padding: 0.4rem 0.7rem 0.6rem;
+    }
+    .wb-tab {
+      text-align: left; background: transparent; border: 1px solid transparent;
+      border-radius: 12px; padding: 0.9rem 0.95rem; color: var(--ivory-soft);
+      transition: all .18s;
+    }
+    .wb-tab:hover { background: rgba(251, 241, 224, 0.04); color: var(--ivory-bright); }
+    .wb-tab.active {
+      background: rgba(216, 181, 106, 0.13);
+      border-color: rgba(216, 181, 106, 0.38);
+      color: var(--ivory-bright);
+    }
+    .wb-tab strong { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .wb-tab span { display: block; font-size: 0.78rem; color: var(--ivory-muted); line-height: 1.4; }
+    .wb-tab.active span { color: var(--ivory-soft); }
+
+    .wb-stage {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      min-height: 430px;
+    }
+    .wb-chat {
+      padding: 1.35rem; border-right: 1px solid rgba(251, 241, 224, 0.09);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .pane-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 0.8rem; border-bottom: 1px solid rgba(251, 241, 224, 0.08);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+    }
+    .pane-head span.sub { color: var(--ivory-muted); }
+    .bubble {
+      max-width: 90%; padding: 0.75rem 0.95rem; border-radius: 14px;
+      font-size: 0.85rem; line-height: 1.48;
+      animation: fadeUp .28s ease both;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .bubble.in { align-self: flex-end; background: var(--ivory); color: var(--navy); border-bottom-right-radius: 4px; }
+    .bubble.out { align-self: flex-start; background: rgba(251, 241, 224, 0.07); border: 1px solid rgba(251, 241, 224, 0.13); color: var(--ivory-bright); border-bottom-left-radius: 4px; }
+    .bubble .who { display: block; font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; opacity: 0.7; }
+    .bubble.out .who { color: var(--gold); opacity: 1; }
+
+    .wb-live {
+      padding: 1.35rem; background: rgba(4, 9, 34, 0.45);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .sheet-row {
+      padding: 0.72rem 0.85rem; border-radius: 10px;
+      background: rgba(251, 241, 224, 0.045); border: 1px solid rgba(251, 241, 224, 0.09);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      font-size: 0.82rem; animation: fadeUp .32s ease both;
+    }
+    .sheet-row small { display: block; color: var(--ivory-muted); font-family: var(--font-mono); font-size: 0.7rem; margin-top: 0.15rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
+      padding: 0.22rem 0.55rem; border-radius: 999px; white-space: nowrap;
+      background: rgba(216, 181, 106, 0.16); color: var(--gold-bright); border: 1px solid rgba(216, 181, 106, 0.34);
+    }
+
+    /* Band 2: Compact Platform + Access on Ivory */
+    .bottom-band {
+      background: var(--ivory); color: var(--navy);
+      padding: clamp(4rem, 7vw, 5.5rem) 0;
+    }
+    .bottom-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4rem); align-items: center;
+    }
+    .bottom-grid h2 {
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      letter-spacing: -0.038em; line-height: 1.08; margin: 0.5rem 0 1.4rem;
+    }
+    .roadmap-mini { display: flex; flex-direction: column; border-top: 1px solid var(--navy-rule); }
+    .rm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.95rem 0; border-bottom: 1px solid var(--navy-rule);
+    }
+    .rm-row strong { font-family: var(--font-display); font-size: 1.02rem; }
+    .rm-row span { color: var(--navy-soft); font-size: 0.9rem; margin-left: 0.6rem; }
+    .rm-pill { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.26rem 0.6rem; border-radius: 999px; border: 1px solid var(--navy-rule); color: var(--navy-soft); }
+    .rm-pill.live { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
+
+    .cta-box {
+      background: var(--navy); color: var(--ivory); border-radius: 18px;
+      padding: 2rem; border: 1px solid rgba(216, 181, 106, 0.36);
+      box-shadow: 0 24px 54px rgba(6, 15, 56, 0.2);
+    }
+    .cta-box h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 0.5rem; }
+    .cta-box p { font-size: 0.92rem; color: var(--ivory-soft); margin: 0 0 1.35rem; line-height: 1.55; }
+    .cta-box input {
+      width: 100%; padding: 0.8rem 0.95rem; border-radius: 10px;
+      border: 1px solid rgba(251, 241, 224, 0.2); background: rgba(251, 241, 224, 0.06);
+      color: var(--ivory-bright); font-size: 0.94rem; margin-bottom: 0.7rem;
+    }
+    .cta-box input::placeholder { color: var(--ivory-muted); }
+    .cta-box .btn-gold { width: 100%; padding: 0.84rem; }
+    .cta-ok { display: none; margin-top: 0.8rem; font-size: 0.86rem; color: var(--gold-bright); }
+
+    footer { background: var(--navy-deep); padding: 2.2rem 0; border-top: 1px solid rgba(251, 241, 224, 0.08); }
+    .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.84rem; color: var(--ivory-muted); }
+    .foot img { height: 24px; width: auto; }
+
+    @media (max-width: 960px) {
+      .workbench { grid-template-columns: minmax(0, 1fr); }
+      .wb-sidebar { border-right: 0; border-bottom: 1px solid rgba(251, 241, 224, 0.1); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wb-label { grid-column: span 2; }
+      .wb-stage { grid-template-columns: minmax(0, 1fr); }
+      .wb-chat { border-right: 0; border-bottom: 1px solid rgba(251, 241, 224, 0.09); }
+      .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#"><img src="../assets/winsome-logo.png?v=3" alt="Winsome AI" width="881" height="129"></a>
+      <div class="nav-right">
+        <a href="#platform" class="nav-link">Platform</a>
+        <a href="mailto:hello@winsomeai.com" class="nav-link">Contact</a>
+        <a href="#access" class="btn-gold">Request early access</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="badge"><span>LIVE</span> Winsome Relay · Team Operations Agent</div>
+          <h1>Less admin<span class="dot">.</span> More play<span class="dot">.</span></h1>
+          <p>Autonomous team management over SMS and WhatsApp. Click a workflow below to see how Relay syncs messages straight to your club's schedule, attendance, and FAQ.</p>
+          <a href="#access" class="btn-gold">Request early access →</a>
+        </div>
+
+        <div class="workbench">
+          <div class="wb-sidebar" role="tablist">
+            <div class="wb-label">Live Relay Workflows</div>
+            <button class="wb-tab active" data-key="bracket">
+              <strong>01 · Bracket → Schedule</strong>
+              <span>Forward a photo; confirm YES to publish.</span>
+            </button>
+            <button class="wb-tab" data-key="rsvp">
+              <strong>02 · Smart RSVPs</strong>
+              <span>24h reminders + 4h non-responder nudges.</span>
+            </button>
+            <button class="wb-tab" data-key="faq">
+              <strong>03 · Auto-Learning FAQ</strong>
+              <span>Answer a parent once; Relay remembers.</span>
+            </button>
+            <button class="wb-tab" data-key="cmd">
+              <strong>04 · Coach Commands</strong>
+              <span>Text STATUS, REMIND, or SYNC anytime.</span>
+            </button>
+          </div>
+
+          <div class="wb-stage">
+            <div class="wb-chat" id="wb-chat"></div>
+            <div class="wb-live" id="wb-live"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-band" id="platform">
+      <div class="container bottom-grid">
+        <div>
+          <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#946F25;">The Platform</span>
+          <h2>Agentic infrastructure for every youth sport.</h2>
+          <div class="roadmap-mini">
+            <div class="rm-row">
+              <div><strong>Winsome Relay</strong><span>Schedules, RSVPs &amp; parent comms</span></div>
+              <span class="rm-pill live">Live</span>
+            </div>
+            <div class="rm-row">
+              <div><strong>Winsome Ledger</strong><span>Tuition &amp; tournament fee collection</span></div>
+              <span class="rm-pill">Next</span>
+            </div>
+            <div class="rm-row">
+              <div><strong>Winsome Scout</strong><span>Tryouts, waivers &amp; roster intake</span></div>
+              <span class="rm-pill">Roadmap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-box" id="access">
+          <h3>Try Relay on your schedule.</h3>
+          <p>Dedicated SMS &amp; WhatsApp club number, two-way Google Sheets sync, and zero apps for families.</p>
+          <form id="form-b">
+            <input type="text" placeholder="Club name (e.g. Bay Area Hoops)" required>
+            <input type="email" placeholder="Work email" required>
+            <button type="submit" class="btn-gold">Request early access</button>
+          </form>
+          <div class="cta-ok" id="ok-b">Request noted — we'll reach out shortly (or email hello@winsomeai.com).</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <img src="../assets/winsome-logo.png?v=3" alt="Winsome AI" width="881" height="129">
+      <span>hello@winsomeai.com · © 2026 Winsome AI</span>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {
+      bracket: {
+        channel: 'WhatsApp · Coach',
+        liveTitle: 'Live Google Sheet · Tournaments',
+        chat: [
+          { dir: 'in', who: 'Coach', text: '[IMG_4821.png] Add these weekend games to 14U.' },
+          { dir: 'out', who: 'Winsome Relay · 1.8s', text: 'Parsed 3 games (Sat 9:15 AM, Sat 1:40 PM, Sun 11:00 AM). Reply YES to save & notify parents.' },
+          { dir: 'in', who: 'Coach', text: 'YES' },
+          { dir: 'out', who: 'Winsome Relay', text: 'Synced to Sheet & .ics calendar. Notified 18 families.' }
+        ],
+        rows: [
+          { title: 'Sat 9:15 AM vs West Valley', sub: 'Court 02 · 401 Pierce Rd', tag: 'SYNCED' },
+          { title: 'Sat 1:40 PM vs Peninsula Elite', sub: 'Court 04 · Menlo Gym', tag: 'SYNCED' },
+          { title: 'Sun 11:00 AM · Bracket Play', sub: 'Seeded · Calendar .ics updated', tag: 'NOTIFIED' }
+        ]
+      },
+      rsvp: {
+        channel: 'SMS · Parent',
+        liveTitle: 'Live Attendance · Thu 5:30 PM',
+        chat: [
+          { dir: 'out', who: 'Relay · 24h Reminder', text: 'Thursday Practice is tomorrow at 5:30 PM (Court 02). Reply IN, OUT, or LATE for Maya.' },
+          { dir: 'in', who: 'Sarah (Maya’s Mom)', text: 'Maya is IN! Reversible navy jersey?' },
+          { dir: 'out', who: 'Winsome Relay · 1.1s', text: 'Marked Maya IN. Yes — bring the reversible navy/ivory practice jersey.' }
+        ],
+        rows: [
+          { title: 'Maya K.', sub: 'Confirmed via SMS · 11/12 IN', tag: 'IN' },
+          { title: 'Owen R.', sub: 'Family travel logged', tag: 'OUT' },
+          { title: '4h Non-Responder Queue', sub: 'All families confirmed', tag: '0 PENDING' }
+        ]
+      },
+      faq: {
+        channel: 'SMS → Coach → FAQ',
+        liveTitle: 'Live Club Memory · FAQ Tab',
+        chat: [
+          { dir: 'in', who: 'Jenny (Leo’s Mom)', text: 'Are tournament parking passes included?' },
+          { dir: 'out', who: 'Relay → Coach (Private)', text: 'New question from Jenny: parking passes? Reply to answer & teach FAQ.' },
+          { dir: 'in', who: 'Coach', text: 'Tell Jenny parking is free in Lot B behind the gym.' },
+          { dir: 'out', who: 'Winsome Relay', text: 'Relayed to Jenny and permanently saved to Club FAQ.' }
+        ],
+        rows: [
+          { title: 'Tournament Parking', sub: 'Free in Lot B behind the gym', tag: 'LEARNED +1' },
+          { title: 'Practice Uniform', sub: 'Reversible navy/ivory jersey', tag: 'ACTIVE' },
+          { title: 'Parent Escalations', sub: '0 open questions', tag: 'RESOLVED' }
+        ]
+      },
+      cmd: {
+        channel: 'SMS · Coach Command',
+        liveTitle: 'Instant Coach Telemetry',
+        chat: [
+          { dir: 'in', who: 'Coach', text: 'STATUS' },
+          { dir: 'out', who: 'Winsome Relay · 0.6s', text: 'Thu 5:30 PM (Court 02): 11 IN, 1 OUT (Owen), 0 Pending.' },
+          { dir: 'in', who: 'Coach', text: 'SYNC' },
+          { dir: 'out', who: 'Winsome Relay · 0.9s', text: 'Pulled 1 gym edit from Google Sheets and refreshed .ics feeds.' }
+        ],
+        rows: [
+          { title: 'Headcount · Thu 5:30 PM', sub: '11 IN · 1 OUT · 0 Pending', tag: '92% RSVP' },
+          { title: 'Google Sheet Sync', sub: '5 tabs · 0 conflicts', tag: 'LIVE' },
+          { title: 'Apple / Google .ics', sub: 'Auto-refreshed for 18 families', tag: 'UP TO DATE' }
+        ]
+      }
+    };
+
+    function render(key) {
+      const d = DATA[key];
+      document.querySelectorAll('.wb-tab').forEach(b => b.classList.toggle('active', b.dataset.key === key));
+      document.getElementById('wb-chat').innerHTML =
+        `<div class="pane-head"><span>Messaging Thread</span><span class="sub">${d.channel}</span></div>` +
+        d.chat.map(m => `<div class="bubble ${m.dir}"><span class="who">${m.who}</span>${m.text}</div>`).join('');
+      document.getElementById('wb-live').innerHTML =
+        `<div class="pane-head"><span>${d.liveTitle}</span><span class="sub">LIVE</span></div>` +
+        d.rows.map(r => `<div class="sheet-row"><div><strong>${r.title}</strong><small>${r.sub}</small></div><span class="tag">${r.tag}</span></div>`).join('');
+    }
+    document.querySelectorAll('.wb-tab').forEach(b => b.addEventListener('click', () => render(b.dataset.key)));
+    render('bracket');
+    document.getElementById('form-b').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok-b').style.display = 'block'; });
+  </script>
+</body>
+</html>
