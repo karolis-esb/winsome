@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winsome AI — White-Label Agentic Infrastructure for Youth Sports</title>
-  <meta name="description" content="Winsome AI builds white-label autonomous team management agents for youth sports. Meet Winsome Relay - schedules, RSVPs, and parent questions under your club's own brand over SMS and WhatsApp.">
-  <meta property="og:title" content="Winsome AI — Less admin. More play.">
-  <meta property="og:description" content="White-label agentic infrastructure for youth sports. Meet Winsome Relay - autonomous schedules, RSVPs, and parent communications under your club's own name, crest, and number.">
+  <title>Winsome AI - Agentic Infrastructure for Youth Sports</title>
+  <meta name="description" content="Winsome AI builds autonomous team management agents for youth sports. Meet Winsome Relay - the AI team manager for schedules, RSVPs, and parent questions over SMS and WhatsApp, plus a white-labeled web app for coaches and parents.">
+  <meta property="og:title" content="Winsome AI - Less admin. More play.">
+  <meta property="og:description" content="Agentic infrastructure for youth sports. Meet Winsome Relay - the AI team manager over SMS & WhatsApp with a white-labeled coach and parent web app.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://winsomeai.com">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
@@ -228,7 +228,6 @@
     .wl-band {
       background: var(--ivory); color: var(--navy);
       padding: clamp(4.2rem, 7vw, 6.2rem) 0;
-      border-bottom: 1px solid var(--navy-rule);
     }
     .wl-grid {
       display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -358,21 +357,13 @@
       font-family: var(--font-mono); font-size: 0.64rem; color: #4A5950;
     }
 
-    /* Band 4: Quiet Vision Strip + Minimal Footer */
-    .vision-strip { padding: 3.4rem 0; background: var(--ivory); border-bottom: 1px solid var(--navy-rule); }
-    .vision-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-    .v-item strong { font-family: var(--font-display); font-size: 1.08rem; display: inline-flex; align-items: center; gap: 0.5rem; }
-    .v-item .dot { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.2rem 0.52rem; border-radius: 999px; background: var(--navy); color: var(--gold-bright); }
-    .v-item .dot.soon { background: transparent; border: 1px solid var(--navy-rule); color: var(--navy-soft); }
-    .v-item p { margin: 0.45rem 0 0; font-size: 0.88rem; color: var(--navy-soft); line-height: 1.55; }
-
     footer { background: var(--navy-deep); color: var(--ivory-muted); padding: 2.2rem 0; }
     .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.84rem; }
     .foot img { height: 24px; width: auto; }
     .foot a:hover { color: var(--gold-bright); }
 
     @media (max-width: 900px) {
-      .hero-grid, .pillars, .wl-grid, .vision-row { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid, .pillars, .wl-grid { grid-template-columns: minmax(0, 1fr); }
       .pillar, .pillar + .pillar { padding: 1.6rem 0; border-left: 0; border-top: 1px solid rgba(251, 241, 224, 0.1); }
       .pillar:first-child { border-top: 0; }
       .nav-link { display: none; }
@@ -397,7 +388,6 @@
       <div class="nav-right">
         <a href="#relay" class="nav-link">Winsome Relay</a>
         <a href="#whitelabel" class="nav-link">White-Label</a>
-        <a href="#vision" class="nav-link">Roadmap</a>
         <a href="#access" class="btn-gold">Request early access</a>
       </div>
     </div>
@@ -407,24 +397,24 @@
     <section class="hero" id="access">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">White-label agentic infrastructure for youth sports</span>
+          <span class="eyebrow">Agentic infrastructure for youth sports</span>
           <h1>Less admin.<br>More play.</h1>
           <p>
-            Meet <strong>Winsome Relay</strong> - the white-label team manager that runs schedules, tracks RSVPs, and answers parent questions under your club's own name, logo, and phone number. Zero apps for families.
+            Meet <strong>Winsome Relay</strong> - the AI team manager that runs schedules, tracks RSVPs, and answers parent questions over SMS and WhatsApp. Zero apps for families.
           </p>
           <form class="inline-form" id="access-form">
             <input type="email" id="work-email" placeholder="coach@yourclub.com" required aria-label="Work email">
             <button type="submit" class="btn-gold">Request early access</button>
           </form>
           <div class="ok-msg" id="ok-msg" role="status" aria-live="polite">
-            You're on the list — <a id="mailto-link" href="mailto:hello@winsomeai.com">send us a quick email</a> to fast-track your club sandbox.
+            You're on the list - <a id="mailto-link" href="mailto:hello@winsomeai.com">send us a quick email</a> to fast-track your club sandbox.
           </div>
           <div class="hero-facts">
-            <span>White-label per club</span>
-            <span>·</span>
             <span>SMS + WhatsApp</span>
             <span>·</span>
             <span>Natural language interactions</span>
+            <span>·</span>
+            <span>0 app downloads</span>
           </div>
         </div>
 
@@ -495,19 +485,19 @@
     <section class="wl-band" id="whitelabel">
       <div class="container wl-grid">
         <div class="wl-copy">
-          <span class="eyebrow">100% White-Label · Live Deployment</span>
-          <h2>Your crest. Your colors. Your number.</h2>
+          <span class="eyebrow">White-Labeled Web App · Live Deployment</span>
+          <h2>Your number. Your logo. Your colors.</h2>
           <p>
-            Families never see Winsome. Every club runs its own local SMS &amp; WhatsApp sender, custom crest, branded Parent Portal, and Coach Command—powered quietly by Winsome under the hood.
+            Beyond SMS and WhatsApp, we provide an on-demand, white-labeled web app experience for both coaches and parents - dressed in your own logo, colors, and dedicated club number, powered quietly by Winsome under the hood.
           </p>
           <ul class="wl-list">
-            <li>Club-branded WhatsApp &amp; SMS profile</li>
-            <li>Custom Parent Portal &amp; 1-tap magic links</li>
-            <li>Branded Coach Command dashboard</li>
+            <li>On-demand white-labeled Parent Portal</li>
+            <li>Branded Coach Command web app</li>
+            <li>Club-branded WhatsApp &amp; local SMS number</li>
             <li>Club contact card (.vcf) &amp; .ics calendar</li>
           </ul>
           <div class="wl-club-badge">
-            <img src="assets/esb-crest.png" alt="European School of Basketball crest" width="512" height="512">
+            <img src="assets/esb-crest.png" alt="European School of Basketball logo" width="512" height="512">
             <div>
               <strong>European School of Basketball</strong>
               <span>Live white-label deployment · Powered by Winsome</span>
@@ -519,7 +509,7 @@
           <div class="esb-frame" aria-label="Live white-label example: European School of Basketball interface">
             <div class="esb-hdr">
               <div class="esb-brand">
-                <img src="assets/esb-crest.png" alt="ESB" width="512" height="512">
+                <img src="assets/esb-crest.png" alt="ESB logo" width="512" height="512">
                 <div>
                   <strong>European School of Basketball</strong>
                   <span id="esb-sub">Parent Portal · ESB Hoops</span>
@@ -541,23 +531,6 @@
         </div>
       </div>
     </section>
-
-    <section class="vision-strip" id="vision">
-      <div class="container vision-row">
-        <div class="v-item">
-          <strong>Winsome Relay <span class="dot">Live</span></strong>
-          <p>White-label schedules, RSVPs, and parent communications over SMS &amp; WhatsApp.</p>
-        </div>
-        <div class="v-item">
-          <strong>Winsome Ledger <span class="dot soon">Next</span></strong>
-          <p>Frictionless tuition billing and tournament fee collection in the same parent thread.</p>
-        </div>
-        <div class="v-item">
-          <strong>Winsome Scout <span class="dot soon">Roadmap</span></strong>
-          <p>Conversational tryouts, waiver checks, and seasonal roster placement.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -576,7 +549,7 @@
         msgs: [
           { c: 'in', who: 'Coach Karolis', t: '[IMG_4821.png] Add these weekend games to 14U.' },
           { c: 'out', who: 'Winsome Relay · 1.8s', t: 'Parsed 3 games (Sat 9:15 AM, Sat 1:40 PM, Sun 11:00 AM). Reply YES to save & notify parents.' },
-          { c: 'in', who: 'Coach Karolis', t: 'YES — notify parents' },
+          { c: 'in', who: 'Coach Karolis', t: 'YES - notify parents' },
           { c: 'out', who: 'Winsome Relay', t: 'Saved to team schedule & live .ics feed. Sent update to 18 families.' }
         ]
       },
@@ -587,7 +560,7 @@
         msgs: [
           { c: 'out', who: 'Relay · 24h Reminder', t: 'Thursday Practice is tomorrow at 5:30 PM (Court 02). Reply IN, OUT, or LATE for Maya.' },
           { c: 'in', who: 'Sarah (Maya’s Mom)', t: 'Maya is IN! Reversible navy jersey tomorrow?' },
-          { c: 'out', who: 'Winsome Relay · 1.1s', t: 'Marked Maya IN (11/12 confirmed). Yes—bring the reversible navy/ivory practice jersey.' }
+          { c: 'out', who: 'Winsome Relay · 1.1s', t: 'Marked Maya IN (11/12 confirmed). Yes - bring the reversible navy/ivory practice jersey.' }
         ]
       },
       faq: {
@@ -637,7 +610,7 @@
               <span class="esb-kicker">Next Practice · Thu 5:30 PM</span>
               <span class="esb-status-badge" id="esb-rsvp-tag">Maya · ${rsvpState}</span>
             </div>
-            <h4>Winter Skills Practice — Court 02</h4>
+            <h4>Winter Skills Practice - Court 02</h4>
             <p>Menlo Gym · Reversible ESB green/white jersey</p>
             <div class="esb-rsvp-row">
               <button type="button" class="esb-rsvp-btn ${rsvpState === 'Going' ? 'selected' : ''}" data-rsvp="Going">Going</button>
