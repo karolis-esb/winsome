@@ -398,16 +398,54 @@
     .foot img { height: 24px; width: auto; }
     .foot a:hover { color: var(--gold-bright); }
 
+    .hero-demo-links {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .demo-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.86rem; font-weight: 700; letter-spacing: -0.01em;
+      color: var(--gold-bright);
+      padding: 0.62rem 1rem; border-radius: 10px;
+      background: rgba(216, 181, 106, 0.11);
+      border: 1px solid rgba(216, 181, 106, 0.36);
+      transition: background .16s, border-color .16s, transform .16s;
+      white-space: nowrap;
+    }
+    .demo-pill:hover {
+      background: rgba(216, 181, 106, 0.2);
+      border-color: rgba(216, 181, 106, 0.65);
+      transform: translateY(-1px);
+    }
+    .demo-pill--subtle {
+      color: var(--ivory-bright);
+      background: rgba(251, 241, 224, 0.06);
+      border-color: rgba(251, 241, 224, 0.18);
+    }
+    .demo-pill--subtle:hover {
+      background: rgba(251, 241, 224, 0.12);
+      border-color: rgba(251, 241, 224, 0.34);
+    }
+
     @media (max-width: 900px) {
       .hero-grid, .pillars, .wl-grid { grid-template-columns: minmax(0, 1fr); }
       .pillar, .pillar + .pillar { padding: 1.6rem 0; border-left: 0; border-top: 1px solid var(--navy-rule); }
       .pillar:first-child { border-top: 0; }
-      .nav-link { display: none; }
+      .nav-link.hide-mobile { display: none; }
       .nav img { height: 24px; }
       .inline-form { flex-direction: column; padding: 0.5rem; }
       .inline-form .btn-gold { width: 100%; padding: 0.8rem; }
     }
     @media (max-width: 520px) {
+      .container { padding-inline: 16px; }
+      .nav { height: 64px; gap: 0.45rem; }
+      .nav img { height: 19px; }
+      .nav-right { gap: 0.38rem; }
+      .nav-link, .btn-gold { font-size: 0.76rem; padding: 0.48rem 0.66rem; border-radius: 9px; }
+      .hero-demo-links { flex-direction: column; }
+      .demo-pill { width: 100%; padding: 0.74rem 1rem; }
       .wl-list { grid-template-columns: minmax(0, 1fr); }
       .sim-tab { font-size: 0.74rem; padding: 0.5rem 0.25rem; }
       .sim-body { padding: 0.9rem; min-height: 300px; }
@@ -422,9 +460,9 @@
         <img src="assets/winsome-logo.png?v=3" alt="Winsome AI" width="881" height="129">
       </a>
       <div class="nav-right">
-        <a href="#relay" class="nav-link">Winsome Relay</a>
-        <a href="#whitelabel" class="nav-link">Your Team</a>
-        <a href="https://relay.winsomeai.com" target="_blank" rel="noopener" class="nav-link">Live Demo ↗</a>
+        <a href="#relay" class="nav-link hide-mobile">Winsome Relay</a>
+        <a href="#whitelabel" class="nav-link hide-mobile">Your Team</a>
+        <a href="https://relay.winsomeai.com" class="nav-link">Live Demo</a>
         <a href="mailto:karolis@esbhoops.com?subject=Winsome%20AI%20Inquiry" class="btn-gold">Get In Touch</a>
       </div>
     </div>
@@ -453,9 +491,12 @@
             <span>·</span>
             <span>0 app downloads</span>
           </div>
-          <div style="margin-top:14px;">
-            <a href="https://relay.winsomeai.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#D8B56A;font-size:13.5px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(216,181,106,0.45);padding-bottom:2px;">
-              ⚡ Try the 30-second live Exposure Tournament Hub demo &rarr;
+          <div class="hero-demo-links">
+            <a href="https://relay.winsomeai.com" class="demo-pill">
+              Try Live Weekend Demo &rarr;
+            </a>
+            <a href="https://relay.winsomeai.com/start" class="demo-pill demo-pill--subtle">
+              Launch Full Team Agent &rarr;
             </a>
           </div>
         </div>
