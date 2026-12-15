@@ -107,35 +107,35 @@
 
     /* Band 1: Hero */
     .hero {
-      padding: clamp(2.8rem, 5.5vw, 4.6rem) 0 clamp(3.6rem, 6.5vw, 5.4rem);
+      padding: clamp(1.65rem, 3vw, 2.5rem) 0 clamp(2.2rem, 3.8vw, 3.1rem);
       background:
         radial-gradient(640px 440px at 84% 18%, rgba(216, 181, 106, 0.12), transparent 68%),
         radial-gradient(520px 380px at 10% 85%, rgba(56, 90, 210, 0.13), transparent 70%),
         var(--navy);
     }
     .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(2.2rem, 5vw, 4rem); align-items: start;
+      display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: clamp(1.8rem, 4vw, 3.2rem); align-items: center;
     }
     .hero-copy, .sim-wrap { min-width: 0; max-width: 100%; }
-    .hero-copy { padding-top: 0.35rem; }
+    .hero-copy { padding-top: 0; }
 
     h1 {
       font-family: var(--font-display); font-weight: 800;
-      font-size: clamp(2.9rem, 5.5vw, 4.65rem);
-      line-height: 0.98; letter-spacing: -0.045em;
-      margin: 0 0 1.25rem; color: var(--ivory-bright);
+      font-size: clamp(3rem, 5.6vw, 4.85rem);
+      line-height: 0.97; letter-spacing: -0.045em;
+      margin: 0 0 1.15rem; color: var(--ivory-bright);
     }
     h1 .dot { color: var(--gold); }
     .hero-copy > p {
-      font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.62;
-      color: var(--ivory-soft); margin: 0 0 1.75rem; max-width: 44ch;
+      font-size: clamp(1.02rem, 1.3vw, 1.12rem); line-height: 1.58;
+      color: var(--ivory-soft); margin: 0 0 1.5rem; max-width: 44ch;
     }
     .hero-copy > p strong { color: var(--ivory-bright); font-weight: 700; }
 
     .hero-checks {
-      margin: 1.25rem 0 1.8rem;
-      display: flex; flex-wrap: wrap; gap: 0.55rem 1.2rem;
+      margin: 1.05rem 0 1.45rem;
+      display: flex; flex-wrap: wrap; gap: 0.48rem 1.15rem;
       font-size: 0.84rem; font-weight: 500; color: var(--ivory-soft);
     }
     .hero-checks span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -177,7 +177,7 @@
     }
     .console-head {
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      padding: 0.95rem 1.2rem;
+      padding: 0.8rem 1.1rem;
       background: rgba(4, 9, 34, 0.66);
       border-bottom: 1px solid rgba(251, 241, 224, 0.08);
     }
@@ -217,35 +217,35 @@
       box-shadow: inset 0 0 0 1px rgba(216, 181, 106, 0.42);
     }
     .sim-body {
-      padding: 1.05rem 1.15rem 1.15rem; min-height: 360px;
-      display: flex; flex-direction: column; gap: 0.7rem;
+      padding: 0.9rem 1.05rem 0.95rem; min-height: 292px;
+      display: flex; flex-direction: column; gap: 0.55rem;
     }
     .b {
-      max-width: 88%; padding: 0.72rem 0.94rem; border-radius: 15px;
-      font-size: 0.83rem; line-height: 1.48; overflow-wrap: anywhere;
+      max-width: 88%; padding: 0.6rem 0.86rem; border-radius: 14px;
+      font-size: 0.82rem; line-height: 1.44; overflow-wrap: anywhere;
       animation: pop .22s ease both;
     }
     @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
     .b.in { align-self: flex-end; background: var(--ivory); color: var(--navy); border-bottom-right-radius: 4px; }
     .b.out { align-self: flex-start; background: rgba(251, 241, 224, 0.075); border: 1px solid rgba(251, 241, 224, 0.13); color: var(--ivory-bright); border-bottom-left-radius: 4px; }
-    .b .who { display: block; font-family: var(--font-mono); font-size: 0.59rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; opacity: 0.65; }
+    .b .who { display: block; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.24rem; opacity: 0.65; }
     .b.out .who { color: var(--gold); opacity: 1; }
 
     /* Embedded Tournament Flyer Thumbnail inside Coach Bubble */
     .flyer-card {
-      border-radius: 10px; overflow: hidden; margin: 0.2rem 0 0.5rem;
+      border-radius: 9px; overflow: hidden; margin: 0.15rem 0 0.42rem;
       background: #102057; color: var(--ivory-bright);
       border: 1px solid rgba(6, 15, 56, 0.18);
-      max-width: 224px;
+      max-width: 215px;
     }
     .flyer-top {
       background: var(--gold); color: var(--navy);
-      font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700;
-      letter-spacing: 0.09em; padding: 0.32rem 0.65rem; text-transform: uppercase;
+      font-family: var(--font-mono); font-size: 0.61rem; font-weight: 700;
+      letter-spacing: 0.09em; padding: 0.26rem 0.6rem; text-transform: uppercase;
     }
     .flyer-lines {
-      padding: 0.5rem 0.65rem 0.55rem;
-      font-family: var(--font-mono); font-size: 0.64rem; line-height: 1.6;
+      padding: 0.42rem 0.6rem 0.46rem;
+      font-family: var(--font-mono); font-size: 0.62rem; line-height: 1.48;
       color: var(--ivory-soft);
     }
     .flyer-lines .sub { color: var(--gold-bright); font-weight: 600; }
@@ -267,9 +267,9 @@
     /* Band 2: Warm Cream - How Winsome Relay Works */
     .ivory-band {
       background: var(--ivory); color: var(--navy);
-      padding: clamp(4rem, 7vw, 5.8rem) 0;
+      padding: clamp(2.8rem, 5vw, 4.1rem) 0;
     }
-    .band-head { margin-bottom: 2.8rem; }
+    .band-head { margin-bottom: 2rem; }
     .band-head h2 {
       font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 3.8vw, 3rem);
       letter-spacing: -0.04em; line-height: 1.05; margin: 0.35rem 0 0; color: var(--navy);
@@ -279,8 +279,8 @@
       border-top: 1px solid var(--navy-rule);
       border-bottom: 1px solid var(--navy-rule);
     }
-    .pillar { padding: 2rem 2rem 2.15rem 0; }
-    .pillar + .pillar { padding-left: 2rem; border-left: 1px solid var(--navy-rule); }
+    .pillar { padding: 1.55rem 1.8rem 1.65rem 0; }
+    .pillar + .pillar { padding-left: 1.8rem; border-left: 1px solid var(--navy-rule); }
     .pillar:last-child { padding-right: 0; }
     .p-num { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; letter-spacing: 0.12em; color: var(--gold-deep); text-transform: uppercase; }
     .pillar h3 { font-family: var(--font-display); font-size: 1.24rem; font-weight: 800; letter-spacing: -0.025em; color: var(--navy); margin: 0.6rem 0 0.55rem; }
@@ -292,11 +292,11 @@
         radial-gradient(620px 420px at 78% 48%, rgba(216, 181, 106, 0.1), transparent 70%),
         var(--navy);
       color: var(--ivory);
-      padding: clamp(4rem, 7vw, 5.8rem) 0;
+      padding: clamp(3rem, 5.2vw, 4.3rem) 0;
     }
     .split-grid {
       display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-      gap: clamp(2.2rem, 5vw, 4.2rem); align-items: center;
+      gap: clamp(1.8rem, 4.2vw, 3.4rem); align-items: center;
     }
     .split-copy, .split-visual { min-width: 0; max-width: 100%; }
     .split-copy h2 {
@@ -538,7 +538,7 @@
     /* Band 6: Final CTA on Warm Cream */
     .final-cta {
       background: var(--ivory); color: var(--navy);
-      padding: clamp(4.2rem, 7.5vw, 6.2rem) 0;
+      padding: clamp(3rem, 5.2vw, 4.4rem) 0;
       text-align: center;
     }
     .final-cta h2 {
