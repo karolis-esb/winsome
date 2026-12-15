@@ -685,9 +685,19 @@
       font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.13em;
       text-transform: uppercase; color: var(--ivory-muted);
     }
-    .foot-meta { font-size: 0.84rem; color: var(--ivory-muted); }
+    .foot-meta { font-size: 0.84rem; color: var(--ivory-muted); text-align: right; }
     .foot-meta a { color: var(--ivory-bright); font-weight: 600; }
     .foot-meta a:hover { color: var(--gold-bright); }
+    .foot-legal {
+      margin-top: 0.45rem; display: flex; align-items: center; justify-content: flex-end;
+      flex-wrap: wrap; gap: 0.45rem; font-size: 0.76rem; color: var(--ivory-muted);
+    }
+    .foot-legal a { color: var(--ivory-soft); font-weight: 500; }
+    .foot-legal a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .foot-meta { text-align: left; }
+      .foot-legal { justify-content: flex-start; }
+    }
 
     @media (max-width: 1040px) {
       .nav-sep, .nav-tagline { display: none; }
@@ -957,7 +967,14 @@
         <div class="foot-tag">Agentic infrastructure for youth sports</div>
       </div>
       <div class="foot-meta">
-        <a href="mailto:karolis@winsomeai.com">karolis@winsomeai.com</a> · &copy; 2026 Winsome AI
+        <div><a href="mailto:karolis@winsomeai.com">karolis@winsomeai.com</a> · &copy; 2026 Winsome AI</div>
+        <div class="foot-legal">
+          <a href="https://relay.winsomeai.com/privacy-policy">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://relay.winsomeai.com/sms-terms">SMS Terms</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://relay.winsomeai.com/terms">Terms of Service</a>
+        </div>
       </div>
     </div>
   </footer>
