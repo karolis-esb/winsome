@@ -458,6 +458,17 @@
       padding: 0.22rem 0.56rem; border-radius: 999px;
       background: #DCFCE7; color: #166534; white-space: nowrap; flex-shrink: 0;
     }
+    .hub-win-pill.loss { background: #FEE2E2; color: #991B1B; }
+    .hub-win-pill.tbd { background: #EEF2F7; color: #334155; }
+    .hub-shuffle-btn {
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      background: #FFFFFF; color: #101813; border: 1px solid #CDD6D0;
+      border-radius: 999px; padding: 0.22rem 0.62rem;
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+      transition: all .14s; white-space: nowrap;
+    }
+    .hub-shuffle-btn:hover { border-color: var(--hub-primary); color: var(--hub-primary); }
+    .hub-shuffle-btn:disabled { opacity: 0.55; cursor: wait; }
 
     .hub-poss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
     .hub-poss-card {
@@ -829,13 +840,13 @@
         </div>
 
         <div class="split-visual">
-          <div class="hub-frame" aria-label="Live Parent Portal preview: Valley Storm 12U">
+          <div class="hub-frame" id="hub-preview-frame" aria-label="Live Parent Portal preview">
             <div class="hub-hdr">
               <div class="hub-brand">
-                <div class="hub-mono">VS</div>
+                <div class="hub-mono" id="hub-p-mono">VS</div>
                 <div>
-                  <strong>Valley Storm 12U</strong>
-                  <span>Winter Classic · 12U Boys · 1–0 · #1 Pool B</span>
+                  <strong id="hub-p-name">Valley Storm 12U</strong>
+                  <span id="hub-p-sub">Winter Classic · 12U Boys · 1–0 · #1 Pool B</span>
                 </div>
               </div>
               <div class="hub-switch" role="tablist" aria-label="Tournament portal views">
@@ -847,8 +858,8 @@
             <div class="hub-body" id="hub-preview-body"></div>
 
             <div class="hub-powered">
-              <span>relay.winsomeai.com · live weekend hub</span>
-              <a href="https://relay.winsomeai.com/sample-hub">Open live sample &#8599;</a>
+              <button type="button" class="hub-shuffle-btn" id="hub-shuffle-btn">&#8635; Another real team</button>
+              <a href="https://relay.winsomeai.com/sample-hub" id="hub-open-live">Open live hub &#8599;</a>
             </div>
           </div>
         </div>
@@ -1030,6 +1041,7 @@
       '8': ['11111','10001','10001','11111','10001','10001','11111'],
       '9': ['11111','10001','10001','11111','00001','00001','11111'],
       ':': ['0','0','1','0','1','0','0'],
+      '-': ['000','000','000','111','000','000','000'],
     };
     function renderLedSvg(text, opts) {
       const d = opts.dot || 3.4, g = opts.gap || 1.2, cg = opts.cg || 3.8;
@@ -1041,7 +1053,7 @@
         for (let r = 0; r < 7; r++) {
           for (let c = 0; c < cols; c++) {
             const lit = rows[r][c] === '1';
-            if (ch === ':' && !lit) continue;
+            if ((ch === ':' || ch === '-') && !lit) continue;
             const cx = x + c * (d + g) + d / 2, cy = r * (d + g) + d / 2;
             circles.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(d/2).toFixed(2)}" fill="${lit ? on : off}"/>`);
           }
@@ -1049,20 +1061,206 @@
         x += cols * (d + g) - g + cg;
       }
       const w = Math.max(10, x - cg);
-      return `<svg width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" style="display:block;flex-shrink:0;" aria-hidden="true">${circles.join('')}</svg>`;
+      return `<svg width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" style="display:block;flex-shrink:0;max-width:100%;height:auto;" aria-hidden="true">${circles.join('')}</svg>`;
     }
 
+    function escH(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function shortTourney(t) {
+      return String(t || '').replace(/\b20\d\d\b/g, '').replace(/\s{2,}/g, ' ').trim();
+    }
+    function splitTip(tr) {
+      const first = String(tr || '').split(/\s*[-–—]\s*/)[0].trim();
+      const m = first.match(/(\d{1,2}:\d{2})\s*(AM|PM)/i);
+      return m ? { digits: m[1], ampm: m[2].toUpperCase(), raw: first } : { digits: '', ampm: first || 'TBD', raw: first || 'TBD' };
+    }
+    function courtBadgeNum(ct) {
+      const m = String(ct || '').match(/(\d+[A-Z]?)$/i);
+      return m ? m[1] : String(ct || '').replace(/^court\s*/i, '').slice(0, 4);
+    }
+    function fmtShortDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return 'Tournament Day';
+      const d = new Date(iso.slice(0, 10) + 'T12:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    function isHubWrapped(games) {
+      if (!games || !games.length) return false;
+      if (games.every(g => g.score_state === 'final' && g.team_score != null)) return true;
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const maxD = games.map(g => g.event_date || '').filter(Boolean).sort().pop() || '';
+      return Boolean(maxD && maxD < todayIso);
+    }
+
+    const FALLBACK_HUB = {
+      slug: 'sample-default',
+      hub_url: 'https://relay.winsomeai.com/sample-hub',
+      team_name: 'Valley Storm 12U',
+      division_name: '12U Boys',
+      tournament_title: 'Winter Classic',
+      primary_color: '#1D4ED8',
+      accent_color: '#FFD400',
+      games: [
+        { event_date: '2026-12-19', time_range: '9:15 AM', court: 'Court 3', opponent: 'Bay City Elite', location: 'Oakland Fieldhouse', address: '450 26th St, Oakland, CA', score_state: 'final', team_score: 34, opponent_score: 31 },
+        { event_date: '2026-12-19', time_range: '1:40 PM', court: 'Court 4', opponent: 'Peninsula Heat', location: 'Oakland Fieldhouse', address: '450 26th St, Oakland, CA', uniform: 'Home · White', score_state: 'scheduled' }
+      ],
+      bracket_paths: {
+        win_next: { label: 'Semifinal', time_text: '11:00 AM', court: 'Court 1', opponent_hint: 'Sun · vs. Winner of Pool A' },
+        loss_next: { label: 'Consolation', time_text: '1:20 PM', court: 'Court 3', opponent_hint: 'Sun · vs. #2 Pool A' }
+      },
+      standings: {
+        pools: [{
+          name: 'Pool B',
+          rows: [
+            { team: 'Valley Storm 12U', wins: 1, losses: 0, pd: '+3', is_team: true },
+            { team: 'Bay City Elite', wins: 1, losses: 0, pd: '+5' },
+            { team: 'Peninsula Heat', wins: 0, losses: 1, pd: '-3' },
+            { team: 'South Bay Ballers', wins: 0, losses: 1, pd: '-5' }
+          ]
+        }]
+      }
+    };
+
+    let activeHubData = FALLBACK_HUB;
+    let activeHubTab = 'schedule';
+
     function renderHubPreview(tab) {
+      activeHubTab = tab || activeHubTab;
       document.querySelectorAll('.hub-tab').forEach(b => {
-        const active = b.dataset.hub === tab;
+        const active = b.dataset.hub === activeHubTab;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
+
+      const h = activeHubData || FALLBACK_HUB;
+      const frame = document.getElementById('hub-preview-frame');
+      frame.style.setProperty('--hub-primary', h.primary_color || '#1D4ED8');
+      frame.style.setProperty('--hub-accent', h.accent_color || '#FFD400');
+
+      const games = Array.isArray(h.games) ? h.games : [];
+      const finals = games.filter(g => g.score_state === 'final' && g.team_score != null && g.opponent_score != null);
+      const wins = finals.filter(g => Number(g.team_score) > Number(g.opponent_score)).length;
+      const losses = finals.filter(g => Number(g.team_score) < Number(g.opponent_score)).length;
+      const initials = (h.team_name || 'W').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'W';
+      const shortT = shortTourney(h.tournament_title);
+
+      document.getElementById('hub-p-mono').textContent = initials;
+      document.getElementById('hub-p-name').textContent = h.team_name || 'Team Hub';
+      document.getElementById('hub-p-sub').textContent = [shortT, h.division_name, finals.length ? `${wins}–${losses}` : ''].filter(Boolean).join(' · ');
+      const openLink = document.getElementById('hub-open-live');
+      if (openLink) openLink.href = h.hub_url || 'https://relay.winsomeai.com/sample-hub';
+
       const el = document.getElementById('hub-preview-body');
-      if (tab === 'schedule') {
+      const wrapped = isHubWrapped(games);
+      const unfinalIdx = games.findIndex(g => g.score_state !== 'final');
+      const heroIdx = unfinalIdx >= 0 ? unfinalIdx : Math.max(0, games.length - 1);
+      const heroGame = games[heroIdx] || {};
+      const otherGames = games.map((g, i) => ({ g, i })).filter(x => x.i !== heroIdx).slice(0, 2);
+
+      if (activeHubTab === 'schedule') {
+        const isFinal = heroGame.score_state === 'final' && heroGame.team_score != null && heroGame.opponent_score != null;
+        const wl = isFinal ? (Number(heroGame.team_score) > Number(heroGame.opponent_score) ? 'W' : Number(heroGame.team_score) < Number(heroGame.opponent_score) ? 'L' : 'T') : '';
+        const tm = splitTip(heroGame.time_range);
+        const cn = courtBadgeNum(heroGame.court);
+        const ledHtml = isFinal
+          ? `${renderLedSvg(`${heroGame.team_score}-${heroGame.opponent_score}`, { dot: 3.4, gap: 1.2, cg: 3.8, on: h.accent_color || '#FFD400', off: 'rgba(255,255,255,0.16)' })}<span class="hub-led-ampm">${wl} FINAL</span>`
+          : `${tm.digits ? renderLedSvg(tm.digits, { dot: 3.4, gap: 1.2, cg: 3.8, on: h.accent_color || '#FFD400', off: 'rgba(255,255,255,0.16)' }) : ''}<span class="hub-led-ampm">${escH(tm.ampm)}</span>`;
+
+        const otherHtml = otherGames.map(({ g, i }) => {
+          const gf = g.score_state === 'final' && g.team_score != null && g.opponent_score != null;
+          const gw = gf && Number(g.team_score) > Number(g.opponent_score);
+          const gl = gf && Number(g.team_score) < Number(g.opponent_score);
+          const pillCls = gf ? (gw ? '' : gl ? 'loss' : 'tbd') : 'tbd';
+          const pillTxt = gf ? `${gw ? 'W' : gl ? 'L' : 'T'} ${g.team_score}–${g.opponent_score}` : splitTip(g.time_range).raw;
+          const ctTxt = courtBadgeNum(g.court) ? `CT ${courtBadgeNum(g.court)}` : `G${i + 1}`;
+          return `
+            <div class="hub-mini-row">
+              <div class="hub-mini-left">
+                <span class="hub-ct-pill">${escH(ctTxt)}</span>
+                <div style="min-width:0;">
+                  <div class="hub-mini-opp">${g.opponent ? `vs. ${escH(g.opponent)}` : escH(g.title || 'Tournament Game')}</div>
+                  <div class="hub-mini-meta">Game ${i + 1} · ${escH(fmtShortDate(g.event_date))} · ${escH(splitTip(g.time_range).raw)}${gf ? ' · Final' : ''}</div>
+                </div>
+              </div>
+              <span class="hub-win-pill ${pillCls}">${escH(pillTxt)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const bp = h.bracket_paths || {};
+        let possHtml = '';
+        if (!wrapped && (bp.win_next || bp.loss_next)) {
+          const cards = [];
+          if (bp.win_next) {
+            const wt = splitTip(bp.win_next.time_text);
+            const wc = courtBadgeNum(bp.win_next.court);
+            cards.push(`
+              <div class="hub-poss-card">
+                <div class="hub-poss-top">
+                  <span class="hub-poss-pill win">IF WIN</span>
+                  <span class="hub-poss-lbl">${escH(bp.win_next.label || 'Next Round')}</span>
+                </div>
+                <div class="hub-poss-mid">
+                  <div class="hub-led-cluster">
+                    ${wt.digits ? renderLedSvg(wt.digits, { dot: 2.1, gap: 0.75, cg: 2.3, on: '#101813', off: 'rgba(16,24,19,0.12)' }) : ''}
+                    <span style="font-family:'Inter Tight',sans-serif;font-weight:900;font-size:0.68rem;color:#101813;">${escH(wt.ampm)}</span>
+                  </div>
+                  ${wc ? `<div class="hub-poss-court"><span class="lbl">COURT</span><span class="num">${escH(wc)}</span></div>` : ''}
+                </div>
+                <div class="hub-poss-opp">${escH(bp.win_next.opponent_hint || 'Opponent TBD')}</div>
+              </div>
+            `);
+          }
+          if (bp.loss_next) {
+            if (bp.loss_next.eliminated) {
+              cards.push(`
+                <div class="hub-poss-card">
+                  <div class="hub-poss-top">
+                    <span class="hub-poss-pill loss">IF LOSS</span>
+                    <span class="hub-poss-lbl">Single Elim</span>
+                  </div>
+                  <div style="font-family:'Inter Tight',sans-serif;font-weight:900;font-size:0.86rem;color:#101813;margin:0.35rem 0 0.2rem;">Tournament complete</div>
+                  <div class="hub-poss-opp">No further bracket games</div>
+                </div>
+              `);
+            } else {
+              const lt = splitTip(bp.loss_next.time_text);
+              const lc = courtBadgeNum(bp.loss_next.court);
+              cards.push(`
+                <div class="hub-poss-card">
+                  <div class="hub-poss-top">
+                    <span class="hub-poss-pill loss">IF LOSS</span>
+                    <span class="hub-poss-lbl">${escH(bp.loss_next.label || 'Consolation')}</span>
+                  </div>
+                  <div class="hub-poss-mid">
+                    <div class="hub-led-cluster">
+                      ${lt.digits ? renderLedSvg(lt.digits, { dot: 2.1, gap: 0.75, cg: 2.3, on: '#101813', off: 'rgba(16,24,19,0.12)' }) : ''}
+                      <span style="font-family:'Inter Tight',sans-serif;font-weight:900;font-size:0.68rem;color:#101813;">${escH(lt.ampm)}</span>
+                    </div>
+                    ${lc ? `<div class="hub-poss-court"><span class="lbl">COURT</span><span class="num">${escH(lc)}</span></div>` : ''}
+                  </div>
+                  <div class="hub-poss-opp">${escH(bp.loss_next.opponent_hint || 'Opponent TBD')}</div>
+                </div>
+              `);
+            }
+          }
+          possHtml = `
+            <div>
+              <div class="hub-sec-head" style="margin-bottom:0.48rem;">
+                <h4 class="hub-sec-title sm">Possible next game<span class="dot-a">.</span></h4>
+                <a href="${escH(h.hub_url || 'https://relay.winsomeai.com/sample-hub')}" style="font-size:0.7rem;font-weight:800;color:var(--hub-primary);">Full Bracket &#8599;</a>
+              </div>
+              <div class="hub-poss-grid">${cards.join('')}</div>
+            </div>
+          `;
+        }
+
+        const dirQuery = encodeURIComponent([heroGame.location, heroGame.address].filter(Boolean).join(', '));
         el.innerHTML = `
           <div class="hub-sec-head">
-            <h4 class="hub-sec-title">Next up<span class="dot-a">.</span></h4>
+            <h4 class="hub-sec-title">${isFinal ? 'Latest game' : 'Next up'}<span class="dot-a">.</span></h4>
             <button type="button" class="hub-share-btn" id="share-demo-btn">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span id="share-demo-txt">Share link</span>
@@ -1071,116 +1269,140 @@
           <div class="hub-ev-card">
             <div class="hub-id-band">
               <div class="hub-id-top">
-                <span>GAME 02 · POOL PLAY</span>
-                <span>WINTER CLASSIC</span>
+                <span>GAME ${String(heroIdx + 1).padStart(2, '0')} · ${isFinal ? 'FINAL' : 'LIVE SYNC'}</span>
+                <span>${escH(shortT.slice(0, 26))}</span>
               </div>
-              <div class="hub-id-date">Sat, Dec 19</div>
+              <div class="hub-id-date">${escH(fmtShortDate(heroGame.event_date))}</div>
               <div class="hub-time-row">
-                <div class="hub-led-cluster">
-                  ${renderLedSvg('1:40', { dot: 3.4, gap: 1.2, cg: 3.8, on: '#FFD400', off: 'rgba(255,255,255,0.16)' })}
-                  <span class="hub-led-ampm">PM</span>
-                </div>
-                <div class="hub-court-badge">
-                  <span class="lbl">COURT</span>
-                  <span class="num">4</span>
-                </div>
+                <div class="hub-led-cluster">${ledHtml}</div>
+                ${cn ? `<div class="hub-court-badge"><span class="lbl">COURT</span><span class="num">${escH(cn)}</span></div>` : ''}
               </div>
               <div class="hub-matchup-row">
-                <span class="hub-matchup-opp">vs. Peninsula Heat</span>
-                <span class="hub-side-pill">Home · White</span>
+                <span class="hub-matchup-opp">${heroGame.opponent ? `vs. ${escH(heroGame.opponent)}` : escH(heroGame.title || 'Matchup TBD')}</span>
+                ${heroGame.uniform ? `<span class="hub-side-pill">${escH(heroGame.uniform)}</span>` : ''}
               </div>
             </div>
             <div class="hub-venue-row">
-              <div>
-                <div class="hub-venue-title">Oakland Fieldhouse</div>
-                <div class="hub-venue-sub">450 26th St, Oakland, CA</div>
+              <div style="min-width:0;">
+                <div class="hub-venue-title">${escH(heroGame.location || 'Tournament Venue')}</div>
+                ${heroGame.address ? `<div class="hub-venue-sub">${escH(heroGame.address)}</div>` : ''}
               </div>
-              <span class="hub-dir-link">Directions ›</span>
+              ${dirQuery ? `<a class="hub-dir-link" href="https://maps.google.com/?q=${dirQuery}" target="_blank" rel="noopener">Directions ›</a>` : ''}
             </div>
           </div>
-          <div class="hub-mini-row">
-            <div class="hub-mini-left">
-              <span class="hub-ct-pill">CT 3</span>
-              <div>
-                <div class="hub-mini-opp">vs. Bay City Elite</div>
-                <div class="hub-mini-meta">Game 1 · Sat · 9:15 AM · Final</div>
-              </div>
-            </div>
-            <span class="hub-win-pill">W 34–31</span>
-          </div>
-          <div>
-            <div class="hub-sec-head" style="margin-bottom:0.48rem;">
-              <h4 class="hub-sec-title sm">Possible next game<span class="dot-a">.</span></h4>
-              <span style="font-size:0.7rem;font-weight:800;color:var(--hub-primary);">Full Bracket &#8599;</span>
-            </div>
-            <div class="hub-poss-grid">
-              <div class="hub-poss-card">
-                <div class="hub-poss-top">
-                  <span class="hub-poss-pill win">IF WIN</span>
-                  <span class="hub-poss-lbl">Semifinal</span>
-                </div>
-                <div class="hub-poss-mid">
-                  <div class="hub-led-cluster">
-                    ${renderLedSvg('11:00', { dot: 2.1, gap: 0.75, cg: 2.3, on: '#101813', off: 'rgba(16,24,19,0.12)' })}
-                    <span style="font-family:'Inter Tight',sans-serif;font-weight:900;font-size:0.68rem;color:#101813;">AM</span>
-                  </div>
-                  <div class="hub-poss-court"><span class="lbl">COURT</span><span class="num">1</span></div>
-                </div>
-                <div class="hub-poss-opp">Sun · vs. Winner of Pool A</div>
-              </div>
-              <div class="hub-poss-card">
-                <div class="hub-poss-top">
-                  <span class="hub-poss-pill loss">IF LOSS</span>
-                  <span class="hub-poss-lbl">Consolation</span>
-                </div>
-                <div class="hub-poss-mid">
-                  <div class="hub-led-cluster">
-                    ${renderLedSvg('1:20', { dot: 2.1, gap: 0.75, cg: 2.3, on: '#101813', off: 'rgba(16,24,19,0.12)' })}
-                    <span style="font-family:'Inter Tight',sans-serif;font-weight:900;font-size:0.68rem;color:#101813;">PM</span>
-                  </div>
-                  <div class="hub-poss-court"><span class="lbl">COURT</span><span class="num">3</span></div>
-                </div>
-                <div class="hub-poss-opp">Sun · vs. #2 Pool A</div>
-              </div>
-            </div>
-          </div>
+          ${otherHtml}
+          ${possHtml}
         `;
         const shareBtn = document.getElementById('share-demo-btn');
         if (shareBtn) {
           shareBtn.addEventListener('click', () => {
             const txt = document.getElementById('share-demo-txt');
+            const url = h.hub_url || 'https://relay.winsomeai.com/sample-hub';
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText('https://relay.winsomeai.com/sample-hub').catch(() => {});
+              navigator.clipboard.writeText(url).catch(() => {});
             }
             txt.textContent = 'Link copied!';
             setTimeout(() => { txt.textContent = 'Share link'; }, 1800);
           });
         }
       } else {
-        el.innerHTML = `
-          <div class="hub-sec-head">
-            <h4 class="hub-sec-title">Pool B standings<span class="dot-a">.</span></h4>
-            <span style="font-size:0.71rem;font-weight:700;color:#58655D;">12U Boys</span>
-          </div>
-          <div class="hub-st-card">
-            <div class="hub-st-hdr"><span>Team</span><span style="text-align:right;">W–L</span><span style="text-align:right;">PD</span></div>
-            <div class="hub-st-row me"><span>1. Valley Storm 12U</span><span class="num">1–0</span><span class="num">+3</span></div>
-            <div class="hub-st-row"><span>2. Bay City Elite</span><span class="num">1–0</span><span class="num">+5</span></div>
-            <div class="hub-st-row"><span>3. Peninsula Heat</span><span class="num">0–1</span><span class="num">-3</span></div>
-            <div class="hub-st-row"><span>4. South Bay Ballers</span><span class="num">0–1</span><span class="num">-5</span></div>
-          </div>
-          <div class="hub-mini-row">
-            <div>
-              <div class="hub-mini-opp">Sunday Gold Bracket Path</div>
-              <div class="hub-mini-meta">Win Pool B &rarr; Gold Semifinal · Sun 11:00 AM · Court 1</div>
+        const pools = (h.standings && Array.isArray(h.standings.pools)) ? h.standings.pools : [];
+        const pool = pools.find(p => Array.isArray(p.rows) && p.rows.length) || null;
+        if (pool) {
+          const rowsHtml = pool.rows.slice(0, 5).map((r, idx) => {
+            const tName = r.team || r.team_name || r.name || 'Team';
+            const isMe = Boolean(r.is_team || tName.toLowerCase() === (h.team_name || '').toLowerCase());
+            const rec = (r.wins != null && r.losses != null) ? `${r.wins}–${r.losses}` : (r.record || r.wl || '–');
+            const pd = r.pd != null ? r.pd : (r.point_diff != null ? (Number(r.point_diff) > 0 ? `+${r.point_diff}` : String(r.point_diff)) : '–');
+            return `<div class="hub-st-row ${isMe ? 'me' : ''}"><span>${idx + 1}. ${escH(tName)}</span><span class="num">${escH(rec)}</span><span class="num">${escH(pd)}</span></div>`;
+          }).join('');
+          el.innerHTML = `
+            <div class="hub-sec-head">
+              <h4 class="hub-sec-title">${escH(pool.name || 'Pool standings')}<span class="dot-a">.</span></h4>
+              <span style="font-size:0.71rem;font-weight:700;color:#58655D;">${escH(h.division_name || '')}</span>
             </div>
-            <span class="hub-win-pill">Live Sync</span>
-          </div>
-        `;
+            <div class="hub-st-card">
+              <div class="hub-st-hdr"><span>Team</span><span style="text-align:right;">W–L</span><span style="text-align:right;">PD</span></div>
+              ${rowsHtml}
+            </div>
+            <div class="hub-mini-row">
+              <div>
+                <div class="hub-mini-opp">${escH(shortT || 'Live Tournament')}</div>
+                <div class="hub-mini-meta">${games.length} games tracked · Auto-synced from tournament schedule</div>
+              </div>
+              <span class="hub-win-pill">Live Sync</span>
+            </div>
+          `;
+        } else {
+          el.innerHTML = `
+            <div class="hub-sec-head">
+              <h4 class="hub-sec-title">Weekend record<span class="dot-a">.</span></h4>
+              <span style="font-size:0.71rem;font-weight:700;color:#58655D;">${escH(h.division_name || '')}</span>
+            </div>
+            <div class="hub-mini-row">
+              <div>
+                <div class="hub-mini-opp">${escH(h.team_name)}</div>
+                <div class="hub-mini-meta">${finals.length ? `Record ${wins}–${losses} across ${finals.length} final game${finals.length === 1 ? '' : 's'}` : `${games.length} games scheduled`}</div>
+              </div>
+              <span class="hub-win-pill">${finals.length ? `${wins}–${losses}` : 'Upcoming'}</span>
+            </div>
+            <div class="hub-mini-row">
+              <div>
+                <div class="hub-mini-opp">Full division standings</div>
+                <div class="hub-mini-meta">Open the live hub to see division standings and bracket updates.</div>
+              </div>
+              <a href="${escH(h.hub_url || 'https://relay.winsomeai.com/sample-hub')}" class="hub-dir-link">Open &#8599;</a>
+            </div>
+          `;
+        }
       }
     }
+
+    function getSeenSlugs() {
+      try {
+        const raw = sessionStorage.getItem('winsome_seen_preview_slugs');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+    function pushSeenSlug(slug) {
+      if (!slug || slug === 'sample-default') return;
+      try {
+        const list = getSeenSlugs().filter(s => s !== slug);
+        list.push(slug);
+        sessionStorage.setItem('winsome_seen_preview_slugs', JSON.stringify(list.slice(-12)));
+      } catch (e) {}
+    }
+
+    const PREVIEW_API_BASE = (window.WINSOME_PREVIEW_API || 'https://relay.winsomeai.com');
+    async function loadLiveSampleTeam() {
+      const btn = document.getElementById('hub-shuffle-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Loading real team...'; }
+      try {
+        const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        const seen = getSeenSlugs();
+        const qs = new URLSearchParams();
+        if (tz) qs.set('tz', tz);
+        if (seen.length) qs.set('exclude', seen.join(','));
+        const res = await fetch(`${PREVIEW_API_BASE}/api/sample-preview?${qs.toString()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && data.team_name && Array.isArray(data.games) && data.games.length) {
+            activeHubData = data;
+            pushSeenSlug(data.slug);
+            renderHubPreview(activeHubTab);
+          }
+        }
+      } catch (e) {
+        // Keep clean fallback preview seamlessly
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Another real team'; }
+      }
+    }
+
     document.querySelectorAll('.hub-tab').forEach(b => b.addEventListener('click', () => renderHubPreview(b.dataset.hub)));
+    document.getElementById('hub-shuffle-btn').addEventListener('click', () => loadLiveSampleTeam());
     renderHubPreview('schedule');
+    loadLiveSampleTeam();
 
     // Interactive ESB White-Label Interface Preview
     let rsvpState = 'Going';
